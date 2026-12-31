@@ -20,7 +20,21 @@ function App(){
  const say=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
  async function load(){if(!supabase){setProducts(demo);setLoading(false);return}const {data,error}=await supabase.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){say('Не удалось загрузить каталог: '+error.message);setProducts(demo)}else setProducts(data||[]);setLoading(false)}
  useEffect(()=>{load();if(supabase){supabase.auth.getSession().then(({data})=>setUser(data.session?.user||null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user||null));return()=>subscription.unsubscribe()}},[]);
- useEffect(()=>{if(!supabase||!user)return;supabase.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle().then(({data})=>setAdmin(!!data))},[user]);
+ useEffect(()=>{
+  if(!supabase||!user){
+    setAdmin(false);
+    return;
+  }
+  supabase.rpc('is_store_admin')
+    .then(({data,error})=>{
+      if(error){
+        console.error('Admin check error:',error);
+        setAdmin(false);
+      } else {
+        setAdmin(data === true);
+      }
+    });
+},[user]);
  const visible=useMemo(()=>products.filter(p=>(brand==='Все'||p.brand===brand)&&(`${p.name} ${p.brand}`.toLowerCase().includes(search.toLowerCase()))),[products,brand,search]);
  const total=cart.reduce((s,p)=>s+Number(p.price)*p.qty,0),count=cart.reduce((s,p)=>s+p.qty,0);
  function add(p){setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});say('Добавлено в корзину')}
