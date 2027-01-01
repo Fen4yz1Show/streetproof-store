@@ -731,5 +731,86 @@ footer p, footer small { color: #888; font-size: 11px; }
     padding: 13px 10px;
   }
 }
+/* STREETPROOF — CUSTOMER REVIEWS */
+
+.reviews-section {
+  padding: 80px 0;
+  border-top: 1px solid #292929;
+}
+
+.reviews-section h2 {
+  margin-bottom: 35px;
+}
+
+.review-form {
+  max-width: 600px;
+  padding: 25px;
+  margin-bottom: 35px;
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 14px;
+}
+
+.review-form h3 {
+  margin: 0 0 20px;
+}
+
+.review-form input,
+.review-form select,
+.review-form textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 14px;
+  color: #fff;
+  background: #1b1b1b;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.review-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.review-form input:focus,
+.review-form select:focus,
+.review-form textarea:focus {
+  outline: none;
+  border-color: #ff4545;
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.review-card {
+  padding: 22px;
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.review-card b {
+  color: #fff;
+}
+
+.review-stars {
+  margin: 10px 0;
+  color: #ff4545;
+  letter-spacing: 3px;
+}
+
+.review-card p {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.review-card small {
+  color: #777;
+}
 
 
