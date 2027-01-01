@@ -568,4 +568,13 @@ footer p, footer small { color: #888; font-size: 11px; }
   .product-img { height: 220px; }
   .hero h1 { font-size: 56px; }
 }
+.category-filters {
+  margin: 0 0 25px;
+  gap: 8px;
+}
+
+.category-filters button {
+  padding: 8px 15px;
+  font-size: 11px;
+}
 
