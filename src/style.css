@@ -935,5 +935,20 @@ footer p, footer small { color: #888; font-size: 11px; }
   font-weight: 800;
   letter-spacing: 1px;
 }
+/* STREETPROOF — REVIEW PREMIUM DETAILS */
+
+.reviews-section .review-card {
+  border-top: 2px solid #ff4545;
+}
+
+.reviews-section .review-card .review-stars {
+  display: inline-block;
+  padding: 7px 12px;
+  background: rgba(255, 69, 69, 0.07);
+  border: 1px solid rgba(255, 69, 69, 0.2);
+  border-radius: 7px;
+  font-size: 17px;
+  letter-spacing: 4px;
+}
 
 
