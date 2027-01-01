@@ -168,57 +168,71 @@ comment: customer.comment,
   Заказы
 </button>}</section>
  
-  {admin&&<section id="admin-orders" className="cart-section">
+ 
+{admin&&<section id="admin-orders" className="cart-section">
   <div className="eyebrow">ADMIN PANEL</div>
-  <h2>ЗАКАЗЫ<span>.</span></h2>
+  <h2>УПРАВЛЕНИЕ ЗАКАЗАМИ<span>.</span></h2>
 
   <button className="add-product" onClick={loadOrders}>
     Обновить заказы
   </button>
 
-  {ordersLoading?<p className="empty">Загружаем заказы...</p>:
-  orders.length===0?<p className="empty">Пока заказов нет.</p>:
-  <div className="cart-list">
-    {orders.map(order=><div className="cart-row" key={order.id}>
-      <div>
-        <h3>Заказ №{order.id.slice(0,8).toUpperCase()}</h3>
-        <p>Покупатель: {order.customer_name}</p>
-        <p>Телефон: {order.phone||order.contact}</p>
-        <p>Город: {order.city||order.delivery_address}</p>
-        <p>Состав заказа:</p>
-
-        {(order.items||[]).map((item,i)=>
-          <p key={i}>{item.name} — {item.qty} шт. × {item.price} ₽</p>
-        )}
-
-        <p><b>Сумма: {Number(order.total).toLocaleString('ru-RU')} ₽</b></p>
-        <p>Дата: {new Date(order.created_at).toLocaleString('ru-RU')}</p>
-        <p>Статус: {{
-  new:'Новый',
-  confirmed:'Подтверждён',
-  awaiting_payment:'Ожидает оплаты',
-  paid:'Оплачен',
-  shipped:'Отправлен',
-  delivered:'Доставлен',
-  cancelled:'Отменён'
-}[order.status]||order.status}</p>
-
-        <select
-          value={order.status||'new'}
-          onChange={e=>updateOrderStatus(order.id,e.target.value)}
-        >
-          <option value="new">Новый</option>
-          <option value="confirmed">Подтверждён</option>
-          <option value="awaiting_payment">Ожидает оплаты</option>
-          <option value="paid">Оплачен</option>
-          <option value="shipped">Отправлен</option>
-          <option value="delivered">Доставлен</option>
-          <option value="cancelled">Отменён</option>
-        </select>
-      </div>
-    </div>)}
+  {ordersLoading ? <p className="empty">Загружаем заказы...</p> :
+  orders.length===0 ? <p className="empty">Пока заказов нет.</p> :
+  <div className="admin-orders-table-wrap">
+    <table className="admin-orders-table">
+      <thead>
+        <tr>
+          <th>Номер</th>
+          <th>Покупатель</th>
+          <th>Сумма</th>
+          <th>Дата</th>
+          <th>Статус</th>
+          <th>Детали</th>
+        </tr>
+      </thead>
+      <tbody>
+        {orders.map(order=><tr key={order.id}>
+          <td>#{order.id.slice(0,8).toUpperCase()}</td>
+          <td>{order.customer_name}</td>
+          <td>{Number(order.total).toLocaleString('ru-RU')} ₽</td>
+          <td>{new Date(order.created_at).toLocaleDateString('ru-RU')}</td>
+          <td>
+            <select
+              className="order-status-select"
+              value={order.status||'new'}
+              onChange={e=>updateOrderStatus(order.id,e.target.value)}
+            >
+              <option value="new">Новый</option>
+              <option value="confirmed">Подтверждён</option>
+              <option value="awaiting_payment">Ожидает оплаты</option>
+              <option value="paid">Оплачен</option>
+              <option value="shipped">Отправлен</option>
+              <option value="delivered">Доставлен</option>
+              <option value="cancelled">Отменён</option>
+            </select>
+          </td>
+          <td>
+            <details className="order-details">
+              <summary>Подробнее</summary>
+              <div className="order-details-content">
+                <p><b>Телефон:</b> {order.phone||order.contact}</p>
+                <p><b>Город:</b> {order.city||order.delivery_address}</p>
+                <p><b>Комментарий:</b> {order.comment||'Нет'}</p>
+                <p><b>Состав заказа:</b></p>
+                {(order.items||[]).map((item,i)=>
+                  <p key={i}>{item.name} — {item.qty} шт. × {item.price} ₽</p>
+                )}
+                <p><b>Дата:</b> {new Date(order.created_at).toLocaleString('ru-RU')}</p>
+              </div>
+            </details>
+          </td>
+        </tr>)}
+      </tbody>
+    </table>
   </div>}
 </section>}
+
 <section id="cart" className="cart-section">
 <div><div className="eyebrow">READY TO CHECK OUT?</div><h2>ТВОЯ КОРЗИНА<span>.</span></h2></div>
 {cart.length===0?<p className="empty">Корзина пока пуста. Выбери свою пару в каталоге.</p>:<><div className="cart-list">{cart.map(p=><div className="cart-row" key={p.id}><img src={p.image_url} alt=""/><div><b>{p.name}</b><small>{p.price} ₽ · Количество: {p.qty}</small></div><button onClick={()=>setCart(c=>c.filter(x=>x.id!==p.id))}><Trash2/></button></div>)}</div><div className="cart-total">Итого: <b>{total.toLocaleString('ru-RU')} ₽</b></div><button className="primary" onClick={()=>setCheckout(true)}>Оформить заказ <ArrowRight size={18}/></button></>}
