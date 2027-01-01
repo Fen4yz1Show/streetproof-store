@@ -131,9 +131,9 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
  useEffect(()=>{
   if(admin) loadOrders();
 },[admin]);
- useEffect(()=>{
+useEffect(()=>{
   loadReviews();
-},[]);
+},[admin]);
  const visible=useMemo(()=>products.filter(p=>(brand==='Все'||p.brand===brand)&&(categoryFilter==='Все'||(p.category||'Кроссовки')===categoryFilter)&&(`${p.name} ${p.brand}`.toLowerCase().includes(search.toLowerCase()))),[products,brand,categoryFilter,search]);
  const total=cart.reduce((s,p)=>s+Number(p.price)*p.qty,0),count=cart.reduce((s,p)=>s+p.qty,0);
  function add(p){setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});say('Добавлено в корзину')}
