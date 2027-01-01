@@ -910,5 +910,30 @@ footer p, footer small { color: #888; font-size: 11px; }
   font-size: 11px;
   letter-spacing: .5px;
 }
+/* REVIEW AUTHOR BADGE */
+
+.review-author {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-author b {
+  font-size: 16px;
+  color: #fff;
+}
+
+.review-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  color: #ff4545;
+  background: rgba(255, 69, 69, 0.08);
+  border: 1px solid rgba(255, 69, 69, 0.35);
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
 
 
