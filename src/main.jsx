@@ -154,6 +154,11 @@ useEffect(()=>{
 },[admin]);
  const visible=useMemo(()=>products.filter(p=>(brand==='Все'||p.brand===brand)&&(categoryFilter==='Все'||(p.category||'Кроссовки')===categoryFilter)&&(`${p.name} ${p.brand}`.toLowerCase().includes(search.toLowerCase()))),[products,brand,categoryFilter,search]);
  const total=cart.reduce((s,p)=>s+Number(p.price)*p.qty,0),count=cart.reduce((s,p)=>s+p.qty,0);
+ const approvedReviews = reviews.filter(r => r.is_approved);
+const averageRating = approvedReviews.length
+  ? (approvedReviews.reduce((sum, r) => sum + Number(r.rating), 0) / approvedReviews.length).toFixed(1)
+  : '0.0';
+const reviewCount = approvedReviews.length;
  function add(p){setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});say('Добавлено в корзину')}
  async function signIn(e){e.preventDefault();if(!supabase)return say('Сначала подключим Supabase в настройках проекта');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)say(error.message);else{setLoginOpen(false);setPassword('');say('Вход выполнен')}}
  async function saveProduct(e){e.preventDefault();if(!supabase)return say('Подключите Supabase');const payload={name:form.name,brand:form.brand,category:form.category||'Кроссовки',price:Number(form.price),size:form.size,description:form.description,image_url:form.image_url,is_active:true};const result=form.id?await supabase.from('products').update(payload).eq('id',form.id):await supabase.from('products').insert(payload);if(result.error)say(result.error.message);else{setForm(null);load();say('Товар сохранён')}}
