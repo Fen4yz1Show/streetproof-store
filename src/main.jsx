@@ -65,6 +65,32 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
 
   setReviewsLoading(false);
 }
+ async function submitReview(e) {
+  e.preventDefault();
+
+  if (!supabase) return say('База данных не подключена');
+
+  const { error } = await supabase
+    .from('reviews')
+    .insert({
+      customer_name: reviewForm.name.trim(),
+      rating: Number(reviewForm.rating),
+      comment: reviewForm.comment.trim()
+    });
+
+  if (error) {
+    say('Не удалось отправить отзыв: ' + error.message);
+    return;
+  }
+
+  setReviewForm({
+    name: '',
+    rating: 5,
+    comment: ''
+  });
+
+  say('Спасибо! Отзыв отправлен на модерацию.');
+}
  useEffect(()=>{load();if(supabase){supabase.auth.getSession().then(({data})=>setUser(data.session?.user||null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user||null));return()=>subscription.unsubscribe()}},[]);
  useEffect(()=>{
   if(!supabase||!user){
