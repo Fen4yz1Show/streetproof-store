@@ -634,3 +634,102 @@ footer p, footer small { color: #888; font-size: 11px; }
   font-size: 11px;
 }
 
+/* STREETPROOF — ADMIN ORDERS */
+
+.admin-orders-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 25px;
+  border: 1px solid #292929;
+  border-radius: 14px;
+  background: #101010;
+}
+
+.admin-orders-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-orders-table th {
+  padding: 17px 15px;
+  background: #191919;
+  color: #999;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.admin-orders-table td {
+  padding: 17px 15px;
+  border-top: 1px solid #292929;
+  color: #eee;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.admin-orders-table tbody tr:hover {
+  background: #191919;
+}
+
+.admin-orders-table td:first-child {
+  color: #ff4545;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-orders-table td:nth-child(3) {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.order-status-select {
+  width: 155px;
+  max-width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #383838;
+  border-radius: 8px;
+  background: #202020;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.order-details summary {
+  color: #ff4545;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.order-details-content {
+  min-width: 220px;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #191919;
+}
+
+.order-details-content p {
+  margin: 8px 0;
+  color: #ccc;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media(max-width:750px) {
+  .admin-orders-table {
+    min-width: 720px;
+  }
+
+  .admin-orders-table th,
+  .admin-orders-table td {
+    padding: 13px 10px;
+  }
+}
+
+
