@@ -19,6 +19,11 @@ const [orders,setOrders]=useState([]);
 const [ordersLoading,setOrdersLoading]=useState(false);
  const [reviews,setReviews]=useState([]);
 const [reviewsLoading,setReviewsLoading]=useState(false);
+ const [reviewForm,setReviewForm]=useState({
+  name:'',
+  rating:5,
+  comment:''
+});
  const [form,setForm]=useState(null),[checkout,setCheckout]=useState(false),[customer,setCustomer]=useState({name:'',phone:'',city:'',comment:''});
  const [mobileMenu,setMobileMenu]=useState(false);
  const [categoryFilter,setCategoryFilter]=useState('Все');
