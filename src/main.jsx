@@ -91,6 +91,27 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
 
   say('Спасибо! Отзыв отправлен на модерацию.');
 }
+ async function updateReviewStatus(id, is_approved) {
+  const { error } = await supabase
+    .from('reviews')
+    .update({ is_approved })
+    .eq('id', id);
+
+  if (error) {
+    say('Не удалось изменить отзыв: ' + error.message);
+    return;
+  }
+
+  setReviews(old =>
+    old.map(review =>
+      review.id === id
+        ? { ...review, is_approved }
+        : review
+    )
+  );
+
+  say(is_approved ? 'Отзыв опубликован!' : 'Отзыв скрыт!');
+}
  useEffect(()=>{load();if(supabase){supabase.auth.getSession().then(({data})=>setUser(data.session?.user||null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user||null));return()=>subscription.unsubscribe()}},[]);
  useEffect(()=>{
   if(!supabase||!user){
