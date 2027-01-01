@@ -812,5 +812,14 @@ footer p, footer small { color: #888; font-size: 11px; }
 .review-card small {
   color: #777;
 }
+.reviews-section > .eyebrow,
+.reviews-section > h2 {
+  text-align: center;
+}
+
+.reviews-section .review-form {
+  margin-left: auto;
+  margin-right: auto;
+}
 
 
