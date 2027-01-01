@@ -65,9 +65,11 @@ async function sendOrder(e) {
     .insert({
       id: orderId,
       customer_name: customer.name,
-      phone: customer.phone,
-      city: customer.city,
-      comment: customer.comment,
+contact: customer.phone,
+delivery_address: customer.city,
+phone: customer.phone,
+city: customer.city,
+comment: customer.comment,
       items,
       total,
       status: 'new'
