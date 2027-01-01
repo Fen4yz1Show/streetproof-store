@@ -532,7 +532,10 @@ footer p, footer small { color: #888; font-size: 11px; }
   .section-head h2, .cart-section h2 { font-size: 43px; }
   .search, .search input { width: 100%; }
   .grid { grid-template-columns: 1fr 1fr; gap: 11px; }
-  .product-img { height: 155px; }
+  .product-img {
+  aspect-ratio: 1 / 1;
+  height: auto;
+}
   .product-info { padding: 12px; }
   .product-info h3 { font-size: 15px; }
   .product-bottom {
