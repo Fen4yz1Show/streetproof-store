@@ -392,6 +392,23 @@ comment: customer.comment,
 <section id="reviews" className="reviews-section">
   <div className="eyebrow">CUSTOMER FEEDBACK</div>
   <h2>ОТЗЫВЫ ПОКУПАТЕЛЕЙ<span>.</span></h2>
+ <div className="reviews-summary">
+  <div className="reviews-summary-score">
+    {averageRating}<span>/5</span>
+  </div>
+
+  <div className="review-stars">
+    {'★'.repeat(Math.round(Number(averageRating)))}
+    {'☆'.repeat(5-Math.round(Number(averageRating)))}
+  </div>
+
+  <p>
+    {reviewCount} {
+      reviewCount===1 ? 'отзыв' :
+      reviewCount>=2 && reviewCount<=4 ? 'отзыва' : 'отзывов'
+    }
+  </p>
+</div>
 
   <form className="review-form" onSubmit={submitReview}>
     <h3>Оставить отзыв</h3>
