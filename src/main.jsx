@@ -542,17 +542,76 @@ comment: customer.comment,
 </section>
 </main>
  <footer id="contacts"><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><p>Твой стиль. Твои правила.</p><div className="social"><a href="#contacts"><Instagram/> Instagram</a><a href="#contacts"><Send/> Telegram</a></div><small>© 2026 STREETPROOF</small></footer>
- {notice&&<div className="toast">{notice}</div>}{selectedProduct&&<div className="overlay" onClick={()=>setSelectedProduct(null)}>
-<div className="modal" onClick={e=>e.stopPropagation()}>
-<button className="close" onClick={()=>setSelectedProduct(null)}><X/></button>
-<img src={selectedProduct.image_url} alt={selectedProduct.name} style={{width:'100%',borderRadius:12,marginBottom:15}}/>
-<h2>{selectedProduct.name}</h2>
-<p>{selectedProduct.description}</p>
-<p>Бренд: {selectedProduct.brand}</p>
-<p>Размеры: {selectedProduct.size||'Уточняйте'}</p>
-<h2>{Number(selectedProduct.price).toLocaleString('ru-RU')} ₽</h2>
-<button className="primary" onClick={()=>{add(selectedProduct);setSelectedProduct(null)}}>Добавить в корзину</button>
-</div></div>}
+ {notice&&<div className="toast">{notice}</div>}
+{selectedProduct&&<div className="overlay" onClick={()=>setSelectedProduct(null)}>
+  <div className="modal product-page" onClick={e=>e.stopPropagation()}>
+
+    <button className="close" onClick={()=>setSelectedProduct(null)}>
+      <X/>
+    </button>
+
+    <div className="product-page-grid">
+
+      <div className="product-gallery">
+        <div className="product-main-image">
+          <img
+            src={selectedProduct.image_url}
+            alt={selectedProduct.name}
+          />
+        </div>
+        <div className="gallery-caption">
+          STREETPROOF / КОЛЛЕКЦИЯ КРОССОВОК
+        </div>
+      </div>
+
+      <div className="product-page-info">
+
+        <div className="product-page-brand">
+          {selectedProduct.brand}
+        </div>
+
+        <h1>{selectedProduct.name}</h1>
+
+        <p className="product-page-description">
+          {selectedProduct.description||'Уличный стиль на каждый день'}
+        </p>
+
+        <div className="product-page-divider"></div>
+
+        <div className="product-page-price-label">
+          ЦЕНА
+        </div>
+
+        <div className="product-page-price">
+          {Number(selectedProduct.price).toLocaleString('ru-RU')} ₽
+        </div>
+
+        <div className="product-page-divider"></div>
+
+        <div className="product-page-size">
+          <span>РАЗМЕРЫ</span>
+          <b>{selectedProduct.size||'Уточняйте наличие'}</b>
+        </div>
+
+        <button
+          className="product-page-buy"
+          onClick={()=>{
+            add(selectedProduct);
+            setSelectedProduct(null);
+          }}
+        >
+          ДОБАВИТЬ В КОРЗИНУ
+        </button>
+
+        <div className="product-page-note">
+          STREETPROOF — ТВОЙ УЛИЧНЫЙ СТИЛЬ.
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>}
+
  {loginOpen&&<div className="overlay" onClick={()=>setLoginOpen(false)}><form className="modal" onSubmit={signIn} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setLoginOpen(false)}><X/></button><h2>ВХОД В АДМИНКУ</h2><p>Войди с учётной записью администратора Supabase.</p><input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Пароль" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary">Войти</button></form></div>}
  {form&&<div className="overlay" onClick={()=>setForm(null)}><form className="modal" onSubmit={saveProduct} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setForm(null)}><X/></button><h2>{form.id?'ИЗМЕНИТЬ ТОВАР':'НОВЫЙ ТОВАР'}</h2><input placeholder="Название модели" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/><select value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}><option>Nike</option><option>adidas</option><option>Другие</option></select><select
   value={form.category||'Кроссовки'}
