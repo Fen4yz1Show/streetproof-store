@@ -281,6 +281,7 @@ nav a:hover, footer a:hover { color: var(--red); }
   height: 100%;
   object-fit: contain;
   transition: transform .35s;
+  mix-blend-mode: multiply;
 }
 .product:hover .product-img img { transform: scale(1.06); }
 
