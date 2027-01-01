@@ -42,6 +42,24 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
 
   setOrdersLoading(false);
 }
+ async function loadReviews() {
+  if (!supabase) return;
+
+  setReviewsLoading(true);
+
+  const { data, error } = await supabase
+    .from('reviews')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    say('Не удалось загрузить отзывы: ' + error.message);
+  } else {
+    setReviews(data || []);
+  }
+
+  setReviewsLoading(false);
+}
  useEffect(()=>{load();if(supabase){supabase.auth.getSession().then(({data})=>setUser(data.session?.user||null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user||null));return()=>subscription.unsubscribe()}},[]);
  useEffect(()=>{
   if(!supabase||!user){
@@ -61,6 +79,9 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
  useEffect(()=>{
   if(admin) loadOrders();
 },[admin]);
+ useEffect(()=>{
+  loadReviews();
+},[]);
  const visible=useMemo(()=>products.filter(p=>(brand==='Все'||p.brand===brand)&&(categoryFilter==='Все'||(p.category||'Кроссовки')===categoryFilter)&&(`${p.name} ${p.brand}`.toLowerCase().includes(search.toLowerCase()))),[products,brand,categoryFilter,search]);
  const total=cart.reduce((s,p)=>s+Number(p.price)*p.qty,0),count=cart.reduce((s,p)=>s+p.qty,0);
  function add(p){setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});say('Добавлено в корзину')}
