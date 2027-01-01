@@ -322,7 +322,7 @@ comment: customer.comment,
       </button>
     </div>}
   </div>
-</article></div>}
+</article>)}</div>}
  {admin&&<button className="add-product" onClick={()=>setForm({name:'',brand:'Nike',price:'',size:'',description:'',image_url:''})}><Plus/> Добавить товар</button>}{admin&&<button
   className="add-product"
   onClick={()=>document.getElementById('admin-orders').scrollIntoView({behavior:'smooth'})}
