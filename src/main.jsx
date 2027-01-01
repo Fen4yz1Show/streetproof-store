@@ -167,7 +167,54 @@ comment: customer.comment,
 >
   Заказы
 </button>}</section>
- <section id="cart" className="cart-section"><div><div className="eyebrow">READY TO CHECK OUT?</div><h2>ТВОЯ КОРЗИНА<span>.</span></h2></div>{cart.length===0?<p className="empty">Корзина пока пуста. Выбери свою пару в каталоге.</p>:<><div className="cart-list">{cart.map(p=><div className="cart-row" key={p.id}><img src={p.image_url} alt=""/><div><b>{p.name}</b><small>{p.price} ₽ · Количество: {p.qty}</small></div><button onClick={()=>setCart(c=>c.filter(x=>x.id!==p.id))}><Trash2/></button></div>)}</div><div className="cart-total">Итого: <b>{total.toLocaleString('ru-RU')} ₽</b></div><button className="primary" onClick={()=>setCheckout(true)}>Оформить заказ <ArrowRight size={18}/></button></>}</section>
+ 
+  {admin&&<section id="admin-orders" className="cart-section">
+  <div className="eyebrow">ADMIN PANEL</div>
+  <h2>ЗАКАЗЫ<span>.</span></h2>
+
+  <button className="add-product" onClick={loadOrders}>
+    Обновить заказы
+  </button>
+
+  {ordersLoading?<p className="empty">Загружаем заказы...</p>:
+  orders.length===0?<p className="empty">Пока заказов нет.</p>:
+  <div className="cart-list">
+    {orders.map(order=><div className="cart-row" key={order.id}>
+      <div>
+        <h3>Заказ №{order.id.slice(0,8).toUpperCase()}</h3>
+        <p>Покупатель: {order.customer_name}</p>
+        <p>Телефон: {order.phone||order.contact}</p>
+        <p>Город: {order.city||order.delivery_address}</p>
+        <p>Состав заказа:</p>
+
+        {(order.items||[]).map((item,i)=>
+          <p key={i}>{item.name} — {item.qty} шт. × {item.price} ₽</p>
+        )}
+
+        <p><b>Сумма: {Number(order.total).toLocaleString('ru-RU')} ₽</b></p>
+        <p>Дата: {new Date(order.created_at).toLocaleString('ru-RU')}</p>
+        <p>Статус: {order.status}</p>
+
+        <select
+          value={order.status||'new'}
+          onChange={e=>updateOrderStatus(order.id,e.target.value)}
+        >
+          <option value="new">Новый</option>
+          <option value="confirmed">Подтверждён</option>
+          <option value="awaiting_payment">Ожидает оплаты</option>
+          <option value="paid">Оплачен</option>
+          <option value="shipped">Отправлен</option>
+          <option value="delivered">Доставлен</option>
+          <option value="cancelled">Отменён</option>
+        </select>
+      </div>
+    </div>)}
+  </div>}
+</section>}
+<section id="cart" className="cart-section">
+<div><div className="eyebrow">READY TO CHECK OUT?</div><h2>ТВОЯ КОРЗИНА<span>.</span></h2></div>
+{cart.length===0?<p className="empty">Корзина пока пуста. Выбери свою пару в каталоге.</p>:<><div className="cart-list">{cart.map(p=><div className="cart-row" key={p.id}><img src={p.image_url} alt=""/><div><b>{p.name}</b><small>{p.price} ₽ · Количество: {p.qty}</small></div><button onClick={()=>setCart(c=>c.filter(x=>x.id!==p.id))}><Trash2/></button></div>)}</div><div className="cart-total">Итого: <b>{total.toLocaleString('ru-RU')} ₽</b></div><button className="primary" onClick={()=>setCheckout(true)}>Оформить заказ <ArrowRight size={18}/></button></>}
+</section>
  <section id="about" className="about"><div><div className="eyebrow">ABOUT STREETPROOF</div><h2>СТИЛЬ — ЭТО<br/><span>ТВОЙ ВЫБОР.</span></h2></div><p>StreetProof — онлайн-каталог для тех, кто выбирает уличный стиль. Изучай модели, добавляй понравившиеся пары в корзину и оставляй заявку на заказ.</p></section></main>
  <footer id="contacts"><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><p>Твой стиль. Твои правила.</p><div className="social"><a href="#contacts"><Instagram/> Instagram</a><a href="#contacts"><Send/> Telegram</a></div><small>© 2026 STREETPROOF</small></footer>
  {notice&&<div className="toast">{notice}</div>}{selectedProduct&&<div className="overlay" onClick={()=>setSelectedProduct(null)}>
