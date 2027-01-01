@@ -122,7 +122,12 @@ comment: customer.comment,
   onClick={()=>setSelectedProduct(p)}
   style={{cursor:'pointer'}}
 ><div className="product-img"><img src={p.image_url||'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900'} alt={p.name}/><span>{p.brand}</span></div><div className="product-info"><div><h3>{p.name}</h3><p>{p.description||'Уличный стиль на каждый день'}</p><small>Размеры: {p.size||'уточняйте'}</small></div><div className="product-bottom"><b>{Number(p.price).toLocaleString('ru-RU')} ₽</b><button onClick={()=>add(p)}>В корзину <Plus size={16}/></button></div>{admin&&<div className="admin-tools"><button onClick={()=>setForm(p)}><Pencil size={15}/> Изменить</button><button onClick={()=>deleteProduct(p.id)}><Trash2 size={15}/> Удалить</button></div>}</div></article>)}</div>}
- {admin&&<button className="add-product" onClick={()=>setForm({name:'',brand:'Nike',price:'',size:'',description:'',image_url:''})}><Plus/> Добавить товар</button>}</section>
+ {admin&&<button className="add-product" onClick={()=>setForm({name:'',brand:'Nike',price:'',size:'',description:'',image_url:''})}><Plus/> Добавить товар</button>}{admin&&<button
+  className="add-product"
+  onClick={()=>document.getElementById('admin-orders').scrollIntoView({behavior:'smooth'})}
+>
+  Заказы
+</button>}</section>
  <section id="cart" className="cart-section"><div><div className="eyebrow">READY TO CHECK OUT?</div><h2>ТВОЯ КОРЗИНА<span>.</span></h2></div>{cart.length===0?<p className="empty">Корзина пока пуста. Выбери свою пару в каталоге.</p>:<><div className="cart-list">{cart.map(p=><div className="cart-row" key={p.id}><img src={p.image_url} alt=""/><div><b>{p.name}</b><small>{p.price} ₽ · Количество: {p.qty}</small></div><button onClick={()=>setCart(c=>c.filter(x=>x.id!==p.id))}><Trash2/></button></div>)}</div><div className="cart-total">Итого: <b>{total.toLocaleString('ru-RU')} ₽</b></div><button className="primary" onClick={()=>setCheckout(true)}>Оформить заказ <ArrowRight size={18}/></button></>}</section>
  <section id="about" className="about"><div><div className="eyebrow">ABOUT STREETPROOF</div><h2>СТИЛЬ — ЭТО<br/><span>ТВОЙ ВЫБОР.</span></h2></div><p>StreetProof — онлайн-каталог для тех, кто выбирает уличный стиль. Изучай модели, добавляй понравившиеся пары в корзину и оставляй заявку на заказ.</p></section></main>
  <footer id="contacts"><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><p>Твой стиль. Твои правила.</p><div className="social"><a href="#contacts"><Instagram/> Instagram</a><a href="#contacts"><Send/> Telegram</a></div><small>© 2026 STREETPROOF</small></footer>
