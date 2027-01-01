@@ -158,7 +158,7 @@ useEffect(()=>{
 const averageRating = approvedReviews.length
   ? (approvedReviews.reduce((sum, r) => sum + Number(r.rating), 0) / approvedReviews.length).toFixed(1)
   : '0.0';
- const reviewCount = approvedReviews.length;
+ 
 const reviewCount = approvedReviews.length;
  function add(p){setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});say('Добавлено в корзину')}
  async function signIn(e){e.preventDefault();if(!supabase)return say('Сначала подключим Supabase в настройках проекта');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)say(error.message);else{setLoginOpen(false);setPassword('');say('Вход выполнен')}}
