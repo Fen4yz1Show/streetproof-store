@@ -1001,7 +1001,7 @@ footer p, footer small { color: #888; font-size: 11px; }
 }
 
 .product-info {
-  padding: 15px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
   gap: 9px;
@@ -1016,7 +1016,7 @@ footer p, footer small { color: #888; font-size: 11px; }
 }
 
 .product-info h3 {
-  font-size: 16px;
+  font-size: 14px;
   margin: 0;
 }
 
@@ -1038,7 +1038,7 @@ footer p, footer small { color: #888; font-size: 11px; }
 }
 
 .product-bottom b {
-  font-size: 24px;
+  font-size: 20px;
 }
 
 .product-shipping {
