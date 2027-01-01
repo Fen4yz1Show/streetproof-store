@@ -22,7 +22,24 @@ const [ordersLoading,setOrdersLoading]=useState(false);
  const [categoryFilter,setCategoryFilter]=useState('Все');
  const [selectedProduct,setSelectedProduct]=useState(null);
  const say=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
- async function load(){if(!supabase){setProducts(demo);setLoading(false);return}const {data,error}=await supabase.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){say('Не удалось загрузить каталог: '+error.message);setProducts(demo)}else setProducts(data||[]);setLoading(false)}
+ async function load(){if(!supabase){setProducts(demo);setLoading(false);return}const {data,error}=await supabase.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){say('Не удалось загрузить каталог: '+error.message);setProducts(demo)}else setProducts(data||[]);setLoading(false)}async function loadOrders() {
+  if (!supabase || !admin) return;
+
+  setOrdersLoading(true);
+
+  const { data, error } = await supabase
+    .from('orders')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    say('Не удалось загрузить заказы: ' + error.message);
+  } else {
+    setOrders(data || []);
+  }
+
+  setOrdersLoading(false);
+}
  useEffect(()=>{load();if(supabase){supabase.auth.getSession().then(({data})=>setUser(data.session?.user||null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user||null));return()=>subscription.unsubscribe()}},[]);
  useEffect(()=>{
   if(!supabase||!user){
@@ -39,6 +56,9 @@ const [ordersLoading,setOrdersLoading]=useState(false);
       }
     });
 },[user]);
+ useEffect(()=>{
+  if(admin) loadOrders();
+},[admin]);
  const visible=useMemo(()=>products.filter(p=>(brand==='Все'||p.brand===brand)&&(categoryFilter==='Все'||(p.category||'Кроссовки')===categoryFilter)&&(`${p.name} ${p.brand}`.toLowerCase().includes(search.toLowerCase()))),[products,brand,categoryFilter,search]);
  const total=cart.reduce((s,p)=>s+Number(p.price)*p.qty,0),count=cart.reduce((s,p)=>s+p.qty,0);
  function add(p){setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});say('Добавлено в корзину')}
