@@ -259,7 +259,70 @@ comment: customer.comment,
   key={p.id}
   onClick={()=>setSelectedProduct(p)}
   style={{cursor:'pointer'}}
-><div className="product-img"><img src={p.image_url||'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900'} alt={p.name}/><span>{p.brand}</span></div><div className="product-info"><div><h3>{p.name}</h3><p>{p.description||'Уличный стиль на каждый день'}</p><small>Размеры: {p.size||'уточняйте'}</small></div><div className="product-bottom"><b>{Number(p.price).toLocaleString('ru-RU')} ₽</b><button onClick={()=>add(p)}>В корзину <Plus size={16}/></button></div>{admin&&<div className="admin-tools"><button onClick={()=>setForm(p)}><Pencil size={15}/> Изменить</button><button onClick={()=>deleteProduct(p.id)}><Trash2 size={15}/> Удалить</button></div>}</div></article>)}</div>}
+>
+  <div className="product-img">
+    <img
+      src={p.image_url||'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900'}
+      alt={p.name}
+    />
+    <span>В НАЛИЧИИ</span>
+  </div>
+
+  <div className="product-info">
+    <small className="product-brand">{p.brand}</small>
+
+    <h3>{p.name}</h3>
+
+    <p>{p.description||'Уличный стиль на каждый день'}</p>
+
+    <small>Размеры: {p.size||'уточняйте'}</small>
+
+    <div className="product-price-label">ЦЕНА</div>
+
+    <div className="product-bottom">
+      <b>{Number(p.price).toLocaleString('ru-RU')} ₽</b>
+    </div>
+
+    <div className="product-shipping">
+      БЫСТРАЯ ОТПРАВКА
+    </div>
+
+    <button
+      className="product-view"
+      onClick={e=>{
+        e.stopPropagation();
+        setSelectedProduct(p);
+      }}
+    >
+      СМОТРЕТЬ ТОВАР
+    </button>
+
+    <button
+      onClick={e=>{
+        e.stopPropagation();
+        add(p);
+      }}
+    >
+      В корзину <Plus size={16}/>
+    </button>
+
+    {admin&&<div className="admin-tools">
+      <button onClick={e=>{
+        e.stopPropagation();
+        setForm(p);
+      }}>
+        <Pencil size={15}/> Изменить
+      </button>
+
+      <button onClick={e=>{
+        e.stopPropagation();
+        deleteProduct(p.id);
+      }}>
+        <Trash2 size={15}/> Удалить
+      </button>
+    </div>}
+  </div>
+</article></div>}
  {admin&&<button className="add-product" onClick={()=>setForm({name:'',brand:'Nike',price:'',size:'',description:'',image_url:''})}><Plus/> Добавить товар</button>}{admin&&<button
   className="add-product"
   onClick={()=>document.getElementById('admin-orders').scrollIntoView({behavior:'smooth'})}
