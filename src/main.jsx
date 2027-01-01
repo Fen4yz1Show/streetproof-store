@@ -51,6 +51,8 @@ async function sendOrder(e) {
     return say('Подключите базу данных перед приёмом заказов');
   }
 
+  const orderId = crypto.randomUUID();
+
   const items = cart.map(p => ({
     product_id: p.id,
     name: p.name,
@@ -58,9 +60,10 @@ async function sendOrder(e) {
     qty: p.qty
   }));
 
-  const { data, error } = await supabase
+  const { error } = await supabase
     .from('orders')
     .insert({
+      id: orderId,
       customer_name: customer.name,
       phone: customer.phone,
       city: customer.city,
@@ -68,16 +71,14 @@ async function sendOrder(e) {
       items,
       total,
       status: 'new'
-    })
-    .select('id')
-    .single();
+    });
 
   if (error) {
     say('Не удалось отправить заказ: ' + error.message);
     return;
   }
 
-  const orderNumber = String(data.id).slice(0, 8).toUpperCase();
+  const orderNumber = orderId.slice(0, 8).toUpperCase();
 
   const message =
     `Здравствуйте! Хочу подтвердить заказ StreetProof №${orderNumber}.\n\n` +
