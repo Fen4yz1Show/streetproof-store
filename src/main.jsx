@@ -355,21 +355,22 @@ comment: customer.comment,
         </p>
 
         <div className="admin-tools">
-          {!review.is_approved&&
-            <button onClick={()=>updateReviewStatus(review.id,true)}>
-              Одобрить
-            </button>
-          }
+  {!review.is_approved&&
+    <button onClick={()=>updateReviewStatus(review.id,true)}>
+      Одобрить
+    </button>
+  }
 
-          {review.is_approved&&
-            <button onClick={()=>updateReviewStatus(review.id,false)}>
-              Скрыть
-            </button>
-          }
-        </div>
-      </div>
-    )}
-  </div>}
+  {review.is_approved&&
+    <button onClick={()=>updateReviewStatus(review.id,false)}>
+      Скрыть
+    </button>
+  }
+
+  <button onClick={()=>deleteReview(review.id)}>
+    <Trash2 size={15}/> Удалить
+  </button>
+</div>
 </section>}
 
 <section id="cart" className="cart-section">
