@@ -17,6 +17,7 @@ function App(){
  const [admin,setAdmin]=useState(false),[user,setUser]=useState(null),[loginOpen,setLoginOpen]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState('');
  const [form,setForm]=useState(null),[checkout,setCheckout]=useState(false),[customer,setCustomer]=useState({name:'',phone:'',city:'',comment:''});
  const [mobileMenu,setMobileMenu]=useState(false);
+ const [categoryFilter,setCategoryFilter]=useState('Все');
  const [selectedProduct,setSelectedProduct]=useState(null);
  const say=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
  async function load(){if(!supabase){setProducts(demo);setLoading(false);return}const {data,error}=await supabase.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){say('Не удалось загрузить каталог: '+error.message);setProducts(demo)}else setProducts(data||[]);setLoading(false)}
