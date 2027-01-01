@@ -259,7 +259,12 @@ nav a:hover, footer a:hover { color: var(--red); }
   border-radius: 12px;
   overflow: hidden;
   transition: .25s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
 }
+
 .product:hover {
   transform: translateY(-5px);
   border-color: #ef233c99;
