@@ -325,7 +325,7 @@ comment: customer.comment,
     </table>
   </div>}
 </section>}
-  {admin&&<section id="admin-reviews" className="cart-section">
+ {admin&&<section id="admin-reviews" className="cart-section">
   <div className="eyebrow">ADMIN PANEL</div>
   <h2>МОДЕРАЦИЯ ОТЗЫВОВ<span>.</span></h2>
 
@@ -355,22 +355,25 @@ comment: customer.comment,
         </p>
 
         <div className="admin-tools">
-  {!review.is_approved&&
-    <button onClick={()=>updateReviewStatus(review.id,true)}>
-      Одобрить
-    </button>
-  }
+          {!review.is_approved&&
+            <button onClick={()=>updateReviewStatus(review.id,true)}>
+              Одобрить
+            </button>
+          }
 
-  {review.is_approved&&
-    <button onClick={()=>updateReviewStatus(review.id,false)}>
-      Скрыть
-    </button>
-  }
+          {review.is_approved&&
+            <button onClick={()=>updateReviewStatus(review.id,false)}>
+              Скрыть
+            </button>
+          }
 
-  <button onClick={()=>deleteReview(review.id)}>
-    <Trash2 size={15}/> Удалить
-  </button>
-</div>
+          <button onClick={()=>deleteReview(review.id)}>
+            <Trash2 size={15}/> Удалить
+          </button>
+        </div>
+      </div>
+    )}
+  </div>}
 </section>}
 
 <section id="cart" className="cart-section">
