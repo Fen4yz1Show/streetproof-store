@@ -307,6 +307,52 @@ comment: customer.comment,
     </table>
   </div>}
 </section>}
+  {admin&&<section id="admin-reviews" className="cart-section">
+  <div className="eyebrow">ADMIN PANEL</div>
+  <h2>МОДЕРАЦИЯ ОТЗЫВОВ<span>.</span></h2>
+
+  <button className="add-product" onClick={loadReviews}>
+    Обновить отзывы
+  </button>
+
+  {reviewsLoading ? <p className="empty">Загружаем отзывы...</p> :
+  reviews.length===0 ? <p className="empty">Пока отзывов нет.</p> :
+  <div className="reviews-list">
+    {reviews.map(review=>
+      <div className="review-card" key={review.id}>
+        <b>{review.customer_name}</b>
+
+        <div className="review-stars">
+          {'★'.repeat(review.rating)}{'☆'.repeat(5-review.rating)}
+        </div>
+
+        <p>{review.comment}</p>
+
+        <small>
+          {new Date(review.created_at).toLocaleString('ru-RU')}
+        </small>
+
+        <p>
+          Статус: {review.is_approved ? 'Опубликован' : 'Ожидает одобрения'}
+        </p>
+
+        <div className="admin-tools">
+          {!review.is_approved&&
+            <button onClick={()=>updateReviewStatus(review.id,true)}>
+              Одобрить
+            </button>
+          }
+
+          {review.is_approved&&
+            <button onClick={()=>updateReviewStatus(review.id,false)}>
+              Скрыть
+            </button>
+          }
+        </div>
+      </div>
+    )}
+  </div>}
+</section>}
 
 <section id="cart" className="cart-section">
 <div><div className="eyebrow">READY TO CHECK OUT?</div><h2>ТВОЯ КОРЗИНА<span>.</span></h2></div>
