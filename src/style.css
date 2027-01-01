@@ -611,9 +611,18 @@ footer p, footer small { color: #888; font-size: 11px; }
 }
 
 @media(max-width:390px) {
-  .grid { grid-template-columns: 1fr; }
-  .product-img { height: 220px; }
-  .hero h1 { font-size: 56px; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-img {
+    aspect-ratio: 1 / 1;
+    height: auto;
+  }
+
+  .hero h1 {
+    font-size: 56px;
+  }
 }
 .category-filters {
   margin: 0 0 25px;
