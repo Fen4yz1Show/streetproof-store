@@ -268,13 +268,13 @@ nav a:hover, footer a:hover { color: var(--red); }
 
 .product-img {
   height: 250px;
-  background: #bdbdbd;
+  background: transparent;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 0;
 }
 .product-img img {
   width: 100%;
