@@ -858,8 +858,10 @@ footer p, footer small { color: #888; font-size: 11px; }
 /* STREETPROOF — PREMIUM REVIEW CARDS */
 
 .reviews-section .reviews-list {
-  margin-top: 30px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: 30px auto 0;
+  max-width: 1050px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 320px));
+  justify-content: center;
   gap: 20px;
 }
 
