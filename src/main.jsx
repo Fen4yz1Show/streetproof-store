@@ -15,6 +15,8 @@ const demo=[
 function App(){
  const [products,setProducts]=useState([]),[cart,setCart]=useState([]),[search,setSearch]=useState(''),[brand,setBrand]=useState('Все'),[loading,setLoading]=useState(true),[notice,setNotice]=useState('');
  const [admin,setAdmin]=useState(false),[user,setUser]=useState(null),[loginOpen,setLoginOpen]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState('');
+const [orders,setOrders]=useState([]);
+const [ordersLoading,setOrdersLoading]=useState(false);
  const [form,setForm]=useState(null),[checkout,setCheckout]=useState(false),[customer,setCustomer]=useState({name:'',phone:'',city:'',comment:''});
  const [mobileMenu,setMobileMenu]=useState(false);
  const [categoryFilter,setCategoryFilter]=useState('Все');
