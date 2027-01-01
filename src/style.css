@@ -1080,5 +1080,152 @@ footer p, footer small { color: #888; font-size: 11px; }
     font-size: 19px;
   }
 }
+/* STREETPROOF PRODUCT PAGE */
+
+.modal.product-page {
+  width: min(1050px, 100%);
+  max-height: 92vh;
+  padding: 35px;
+  display: block;
+  overflow-y: auto;
+  background: #101010;
+  border: 1px solid #333;
+  border-radius: 16px;
+}
+
+.product-page-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.product-main-image {
+  background: #181818;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+.product-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .35s ease;
+}
+
+.product-main-image:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-caption {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 13px;
+}
+
+.product-page-brand {
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-page-info h1 {
+  font: 700 36px 'Space Grotesk';
+  line-height: 1.15;
+  margin: 12px 0;
+  color: #fff;
+}
+
+.product-page-description {
+  color: #999;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.product-page-divider {
+  height: 1px;
+  background: #303030;
+  margin: 25px 0;
+}
+
+.product-page-price-label {
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.product-page-price {
+  font: 700 38px 'Space Grotesk';
+  color: #fff;
+  margin-top: 7px;
+}
+
+.product-page-size {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.product-page-size b {
+  color: #fff;
+  text-align: right;
+}
+
+.product-page-buy {
+  width: 100%;
+  margin-top: 28px;
+  padding: 17px;
+  background: var(--red);
+  border: 1px solid var(--red);
+  border-radius: 7px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.product-page-buy:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.product-page-note {
+  margin-top: 18px;
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+@media(max-width: 700px) {
+  .modal.product-page {
+    padding: 22px;
+  }
+
+  .product-page-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .product-page-info h1 {
+    font-size: 27px;
+  }
+
+  .product-page-price {
+    font-size: 32px;
+  }
+}
 
 
