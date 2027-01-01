@@ -112,6 +112,24 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
 
   say(is_approved ? 'Отзыв опубликован!' : 'Отзыв скрыт!');
 }
+ async function deleteReview(id) {
+  if (!window.confirm('Удалить этот отзыв без возможности восстановления?')) {
+    return;
+  }
+
+  const { error } = await supabase
+    .from('reviews')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    say('Не удалось удалить отзыв: ' + error.message);
+    return;
+  }
+
+  setReviews(old => old.filter(review => review.id !== id));
+  say('Отзыв удалён');
+}
  useEffect(()=>{load();if(supabase){supabase.auth.getSession().then(({data})=>setUser(data.session?.user||null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_e,s)=>setUser(s?.user||null));return()=>subscription.unsubscribe()}},[]);
  useEffect(()=>{
   if(!supabase||!user){
