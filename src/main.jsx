@@ -43,7 +43,62 @@ function App(){
  async function signIn(e){e.preventDefault();if(!supabase)return say('Сначала подключим Supabase в настройках проекта');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)say(error.message);else{setLoginOpen(false);setPassword('');say('Вход выполнен')}}
  async function saveProduct(e){e.preventDefault();if(!supabase)return say('Подключите Supabase');const payload={name:form.name,brand:form.brand,category:form.category||'Кроссовки',price:Number(form.price),size:form.size,description:form.description,image_url:form.image_url,is_active:true};const result=form.id?await supabase.from('products').update(payload).eq('id',form.id):await supabase.from('products').insert(payload);if(result.error)say(result.error.message);else{setForm(null);load();say('Товар сохранён')}}
  async function deleteProduct(id){if(!confirm('Удалить этот товар?'))return;const {error}=await supabase.from('products').delete().eq('id',id);if(error)say(error.message);else{load();say('Товар удалён')}}
- async function sendOrder(e){e.preventDefault();if(!supabase)return say('Подключите базу данных перед приёмом заказов');const items=cart.map(p=>({product_id:p.id,name:p.name,price:Number(p.price),qty:p.qty}));const {error}=await supabase.from('orders').insert({customer_name:customer.name,phone:customer.phone,city:customer.city,comment:customer.comment,items,total,status:'new'});if(error)say('Не удалось отправить заказ: '+error.message);else{setCart([]);setCheckout(false);setCustomer({name:'',phone:'',city:'',comment:''});say('Заказ отправлен! Мы свяжемся с вами.')}}
+ 
+async function sendOrder(e) {
+  e.preventDefault();
+
+  if (!supabase) {
+    return say('Подключите базу данных перед приёмом заказов');
+  }
+
+  const items = cart.map(p => ({
+    product_id: p.id,
+    name: p.name,
+    price: Number(p.price),
+    qty: p.qty
+  }));
+
+  const { data, error } = await supabase
+    .from('orders')
+    .insert({
+      customer_name: customer.name,
+      phone: customer.phone,
+      city: customer.city,
+      comment: customer.comment,
+      items,
+      total,
+      status: 'new'
+    })
+    .select('id')
+    .single();
+
+  if (error) {
+    say('Не удалось отправить заказ: ' + error.message);
+    return;
+  }
+
+  const orderNumber = String(data.id).slice(0, 8).toUpperCase();
+
+  const message =
+    `Здравствуйте! Хочу подтвердить заказ StreetProof №${orderNumber}.\n\n` +
+    items.map(p => `${p.name} — ${p.qty} шт. × ${p.price} ₽`).join('\n') +
+    `\n\nИтого: ${total} ₽\nПрошу проверить наличие и условия доставки.`;
+
+  setCart([]);
+  setCheckout(false);
+  setCustomer({
+    name: '',
+    phone: '',
+    city: '',
+    comment: ''
+  });
+
+  window.location.href =
+    'https://t.me/narcissistic666?text=' + encodeURIComponent(message);
+
+  say('Заказ сохранён!');
+}
+
  return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><nav><a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#contacts">Контакты</a></nav><div className="head-actions"><button className="iconbtn" onClick={()=>setLoginOpen(true)} title="Вход администратора"><LogIn/></button><button className="cartbtn" onClick={()=>document.getElementById('cart').scrollIntoView({behavior:'smooth'})}><ShoppingBag/> Корзина <b>{count}</b></button><button className="iconbtn mobile" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
  {mobileMenu&&<div className="mobilelinks"><a href="#catalog" onClick={()=>setMobileMenu(false)}>Каталог</a><a href="#about" onClick={()=>setMobileMenu(false)}>О магазине</a><a href="#contacts" onClick={()=>setMobileMenu(false)}>Контакты</a></div>}
  <main id="home"><section className="hero"><div className="hero-copy"><div className="eyebrow">YOUR STYLE. YOUR RULES.</div><h1>OWN THE<br/><span>STREET.</span></h1><p>Кроссовки, которые подчёркивают твой стиль. Выбирай свою пару и двигайся по-своему.</p><a className="primary" href="#catalog">Смотреть каталог <ArrowRight size={18}/></a><div className="perks"><span>Доставка по России</span><span>Поддержка онлайн</span><span>Удобный заказ</span></div></div><div className="hero-art"><div className="orbit"></div><div className="hero-tag">STREET<br/>CULTURE<br/><b>20 / 26</b></div><img src="/wide_dark_high_contrast_modern_website_hero_bann.png" alt="Чёрно-белые Air Force 1"/></div></section>
