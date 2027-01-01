@@ -382,7 +382,64 @@ comment: customer.comment,
 </section>
   <section id="reviews" className="reviews-section">
   
- <section id="about" className="about"><div><div className="eyebrow">ABOUT STREETPROOF</div><h2>СТИЛЬ — ЭТО<br/><span>ТВОЙ ВЫБОР.</span></h2></div><p>StreetProof — онлайн-каталог для тех, кто выбирает уличный стиль. Изучай модели, добавляй понравившиеся пары в корзину и оставляй заявку на заказ.</p></section></main>
+ <section id="about" className="about"><div><div className="eyebrow">ABOUT STREETPROOF</div><h2>СТИЛЬ — ЭТО<br/><span>ТВОЙ ВЫБОР.</span></h2></div><p>StreetProof — онлайн-каталог для тех, кто выбирает уличный стиль. Изучай модели, добавляй понравившиеся пары в корзину и оставляй заявку на заказ.</p></section>
+
+<section id="reviews" className="reviews-section">
+  <div className="eyebrow">CUSTOMER FEEDBACK</div>
+  <h2>ОТЗЫВЫ ПОКУПАТЕЛЕЙ<span>.</span></h2>
+
+  <form className="review-form" onSubmit={submitReview}>
+    <h3>Оставить отзыв</h3>
+
+    <input
+      type="text"
+      placeholder="Твоё имя"
+      value={reviewForm.name}
+      onChange={e=>setReviewForm({...reviewForm,name:e.target.value})}
+      required
+      maxLength={120}
+    />
+
+    <select
+      value={reviewForm.rating}
+      onChange={e=>setReviewForm({...reviewForm,rating:e.target.value})}
+    >
+      <option value="5">★★★★★ — Отлично</option>
+      <option value="4">★★★★ — Хорошо</option>
+      <option value="3">★★★ — Нормально</option>
+      <option value="2">★★ — Плохо</option>
+      <option value="1">★ — Очень плохо</option>
+    </select>
+
+    <textarea
+      placeholder="Расскажи о покупке..."
+      value={reviewForm.comment}
+      onChange={e=>setReviewForm({...reviewForm,comment:e.target.value})}
+      required
+      minLength={3}
+      maxLength={2000}
+    />
+
+    <button className="primary" type="submit">
+      Отправить отзыв
+    </button>
+  </form>
+
+  <div className="reviews-list">
+    {reviewsLoading ? <p>Загружаем отзывы...</p> :
+    reviews.filter(r=>r.is_approved).length===0 ? <p className="empty">Пока отзывов нет.</p> :
+    reviews.filter(r=>r.is_approved).map(r=>
+      <div className="review-card" key={r.id}>
+        <b>{r.customer_name}</b>
+        <div className="review-stars">
+          {'★'.repeat(r.rating)}{'☆'.repeat(5-r.rating)}
+        </div>
+        <p>{r.comment}</p>
+        <small>{new Date(r.created_at).toLocaleDateString('ru-RU')}</small>
+      </div>
+    )}
+  </div>
+</section></main>
  <footer id="contacts"><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><p>Твой стиль. Твои правила.</p><div className="social"><a href="#contacts"><Instagram/> Instagram</a><a href="#contacts"><Send/> Telegram</a></div><small>© 2026 STREETPROOF</small></footer>
  {notice&&<div className="toast">{notice}</div>}{selectedProduct&&<div className="overlay" onClick={()=>setSelectedProduct(null)}>
 <div className="modal" onClick={e=>e.stopPropagation()}>
