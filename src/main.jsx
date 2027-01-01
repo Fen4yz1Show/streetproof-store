@@ -463,7 +463,10 @@ comment: customer.comment,
       ? <p className="empty">Пока отзывов нет.</p>
       : reviews.filter(r=>r.is_approved).map(r=>
         <div className="review-card" key={r.id}>
-          <b>{r.customer_name}</b>
+          <div className="review-author">
+  <b>{r.customer_name}</b>
+  <span className="review-badge">ПОКУПАТЕЛЬ</span>
+</div>
           <div className="review-stars">
             {'★'.repeat(r.rating)}{'☆'.repeat(5-r.rating)}
           </div>
