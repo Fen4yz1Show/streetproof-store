@@ -193,7 +193,15 @@ comment: customer.comment,
 
         <p><b>Сумма: {Number(order.total).toLocaleString('ru-RU')} ₽</b></p>
         <p>Дата: {new Date(order.created_at).toLocaleString('ru-RU')}</p>
-        <p>Статус: {order.status}</p>
+        <p>Статус: {{
+  new:'Новый',
+  confirmed:'Подтверждён',
+  awaiting_payment:'Ожидает оплаты',
+  paid:'Оплачен',
+  shipped:'Отправлен',
+  delivered:'Доставлен',
+  cancelled:'Отменён'
+}[order.status]||order.status}</p>
 
         <select
           value={order.status||'new'}
