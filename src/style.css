@@ -821,5 +821,39 @@ footer p, footer small { color: #888; font-size: 11px; }
   margin-left: auto;
   margin-right: auto;
 }
+/* STREETPROOF — REVIEWS RATING */
+
+.reviews-summary {
+  text-align: center;
+  margin: 0 auto 35px;
+  padding: 25px;
+  max-width: 320px;
+  background: #111;
+  border: 1px solid #292929;
+  border-radius: 14px;
+}
+
+.reviews-summary-score {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.reviews-summary-score span {
+  font-size: 20px;
+  color: #777;
+}
+
+.reviews-summary .review-stars {
+  font-size: 22px;
+  margin: 5px 0;
+}
+
+.reviews-summary p {
+  margin: 8px 0 0;
+  color: #999;
+  font-size: 14px;
+}
 
 
