@@ -253,6 +253,24 @@ function add(p, size){
     say('Регистрация успешна! Проверь почту для подтверждения.');
   }
 }
+ async function customerSignIn(e){
+  e.preventDefault();
+
+  if(!supabase) return say('Supabase не подключён');
+
+  const {error}=await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    say('Ошибка входа: '+error.message);
+  } else {
+    setCustomerLoginOpen(false);
+    setPassword('');
+    say('Вход выполнен!');
+  }
+}
 
 async function customerSignOut(){
   const {error}=await supabase.auth.signOut();
