@@ -1152,28 +1152,34 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
       )}
 
       {accountTab === 'profile' && (
-        <div className="account-tab-content">
-          <h3>МОЙ ПРОФИЛЬ</h3>
+  <div className="account-tab-content account-profile-content">
 
-          <div className="account-profile-info">
-            <span>ЭЛЕКТРОННАЯ ПОЧТА</span>
-            <b>{user?.email}</b>
-          </div>
+    <h3>МОЙ ПРОФИЛЬ</h3>
 
-          <div className="account-profile-info">
-            <span>АККАУНТ</span>
-            <b>Покупатель StreetProof</b>
-          </div>
+    <div className="account-profile-card">
 
-          <button
-            className="primary account-logout"
-            type="button"
-            onClick={customerSignOut}
-          >
-            <LogOut size={17} /> Выйти из аккаунта
-          </button>
-        </div>
-      )}
+      <div className="account-profile-field">
+        <span>ЭЛЕКТРОННАЯ ПОЧТА</span>
+        <strong>{user?.email || 'Не указана'}</strong>
+      </div>
+
+      <div className="account-profile-field">
+        <span>ТИП АККАУНТА</span>
+        <strong>Покупатель StreetProof</strong>
+      </div>
+
+    </div>
+
+    <button
+      className="primary account-logout"
+      type="button"
+      onClick={customerSignOut}
+    >
+      <LogOut size={17}/> Выйти из аккаунта
+    </button>
+
+  </div>
+)}
 
     </div>
   </div>
