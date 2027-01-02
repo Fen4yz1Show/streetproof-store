@@ -477,33 +477,7 @@ comment: customer.comment,
       status: 'new'
     });
 
-  if (error) {
-    say('Не удалось отправить заказ: ' + error.message);
-    return;
-  }
-
-  const orderNumber = orderId.slice(0, 8).toUpperCase();
-
-  const message =
-    `Здравствуйте! Хочу подтвердить заказ StreetProof №${orderNumber}.\n\n` +
-    items.map(p => `${p.name} — ${p.qty} шт. × ${p.price} ₽`).join('\n') +
-    `\n\nИтого: ${total} ₽\nПрошу проверить наличие и условия доставки.`;
-
-  setCart([]);
-  setCheckout(false);
-  setCustomer({
-    name: '',
-    phone: '',
-    city: '',
-    comment: ''
-  });
-
-  window.location.href =
-    'https://t.me/narcissistic666?text=' + encodeURIComponent(message);
-
-  say('Заказ сохранён!');
-}
-
+  
 
 return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><nav><a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><div className="head-actions">{admin?<button className="iconbtn" onClick={signOut} title="Выйти из админки"><LogOut/></button>:user?<button className="iconbtn" onClick={()=>setAccountOpen(true)}>Мой аккаунт</button>:<><button className="iconbtn" onClick={()=>setCustomerLoginOpen(true)}>Войти</button><button className="iconbtn" onClick={()=>setRegisterOpen(true)}>Регистрация</button><button className="iconbtn" onClick={()=>setLoginOpen(true)} title="Вход администратора"><LogIn/></button></>}<button className="cartbtn" onClick={()=>document.getElementById('cart').scrollIntoView({behavior:'smooth'})}><ShoppingBag/> Корзина <b>{count}</b></button><button className="iconbtn mobile" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
 
