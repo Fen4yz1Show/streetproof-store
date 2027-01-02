@@ -258,7 +258,7 @@ comment: customer.comment,
  {loading?<p className="empty">Загружаем каталог...</p>:visible.length===0?<p className="empty">Пока нет товаров. Загляни позже!</p>:<div className="grid">{visible.map(p=><article
   className="product"
   key={p.id}
-  onClick={()=>setSelectedProduct(p)}
+  onClick={()=>{setSelectedProduct(p);setSelectedSize('')}}
   style={{cursor:'pointer'}}
 >
   <div className="product-img">
