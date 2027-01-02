@@ -1930,3 +1930,122 @@ footer p, footer small { color: #888; font-size: 11px; }
 .account-profile-content .account-logout {
   margin-top: 5px;
 }
+/* STREETPROOF — ORDER TRACKING */
+
+.account-order-status {
+  margin: 14px 0;
+  padding: 16px 12px;
+  background: #0c0c0c;
+  border: 1px solid #303030;
+  border-radius: 10px;
+}
+
+.account-order-status-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.account-order-status-heading > span {
+  color: #888;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.account-status-label {
+  color: #ef233c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.account-order-progress {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.account-progress-step {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.account-progress-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: calc(50% + 11px);
+  width: calc(100% - 22px);
+  height: 2px;
+  background: #383838;
+}
+
+.account-progress-step.is-passed:not(:last-child)::after {
+  background: #ef233c;
+}
+
+.account-progress-dot {
+  position: relative;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #202020;
+  border: 1px solid #444;
+  color: #888;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.account-progress-step.is-complete .account-progress-dot {
+  background: #ef233c;
+  border-color: #ef233c;
+  color: white;
+}
+
+.account-progress-step small {
+  color: #777;
+  font-size: 8px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.account-progress-step.is-current small {
+  color: white;
+  font-weight: 800;
+}
+
+.account-order-cancelled {
+  color: #ff6575 !important;
+  font-size: 12px;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .account-order-status {
+    padding: 13px 8px;
+  }
+
+  .account-progress-step small {
+    font-size: 7px;
+  }
+
+  .account-progress-dot {
+    width: 19px;
+    height: 19px;
+  }
+
+  .account-progress-step:not(:last-child)::after {
+    top: 9px;
+    left: calc(50% + 10px);
+    width: calc(100% - 20px);
+  }
+}
