@@ -484,7 +484,7 @@ comment: customer.comment,
 
 <section id="cart" className="cart-section">
 <div><div className="eyebrow">READY TO CHECK OUT?</div><h2>ТВОЯ КОРЗИНА<span>.</span></h2></div>
-{cart.length===0?<p className="empty">Корзина пока пуста. Выбери свою пару в каталоге.</p>:<><div className="cart-list">{cart.map(p=><div className="cart-row" key={`${p.id}-${p.size}`}><img src={p.image_url} alt=""/><div><b>{p.name}</b><small>{p.price} ₽ · Размер: {p.size || 'Не выбран'} · Количество: {p.qty}</small></div><button onClick={()=>setCart(c=>c.filter(x=>x.id!==p.id))}><Trash2/></button></div>)}</div><div className="cart-total">Итого: <b>{total.toLocaleString('ru-RU')} ₽</b></div><button className="primary" onClick={()=>setCheckout(true)}>Оформить заказ <ArrowRight size={18}/></button></>}
+{cart.length===0?<p className="empty">Корзина пока пуста. Выбери свою пару в каталоге.</p>:<><div className="cart-list">{cart.map(p=><div className="cart-row" key={`${p.id}-${p.size}`}><img src={p.image_url} alt=""/><div><b>{p.name}</b><small>{p.price} ₽ · Размер: {p.size || 'Не выбран'} · Количество: {p.qty}</small></div><button onClick={()=>setCart(c=>c.filter(x=>!(x.id===p.id && x.size===p.size)))}><Trash2/></button></div>)}</div><div className="cart-total">Итого: <b>{total.toLocaleString('ru-RU')} ₽</b></div><button className="primary" onClick={()=>setCheckout(true)}>Оформить заказ <ArrowRight size={18}/></button></>}
 </section>
   <section id="about" className="about">
   <div>
