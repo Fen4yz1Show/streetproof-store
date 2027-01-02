@@ -178,7 +178,24 @@ const reviewCount = approvedReviews.length;
     return part.match(/\d+/g) || [];
   });
 }
- function add(p){setCart(old=>{const found=old.find(x=>x.id===p.id);return found?old.map(x=>x.id===p.id?{...x,qty:x.qty+1}:x):[...old,{...p,qty:1}]});say('Добавлено в корзину')}
+function add(p, size){
+  if (!size) {
+    say('Сначала выбери размер');
+    return;
+  }
+
+  setCart(old=>{
+    const found=old.find(x=>x.id===p.id && x.size===size);
+
+    return found
+      ? old.map(x=>x.id===p.id && x.size===size
+          ? {...x,qty:x.qty+1}
+          : x)
+      : [...old,{...p,size,qty:1}];
+  });
+
+  say('Добавлено в корзину');
+}
  async function signIn(e){e.preventDefault();if(!supabase)return say('Сначала подключим Supabase в настройках проекта');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)say(error.message);else{setLoginOpen(false);setPassword('');say('Вход выполнен')}}
  async function saveProduct(e){e.preventDefault();if(!supabase)return say('Подключите Supabase');const payload={name:form.name,brand:form.brand,category:form.category||'Кроссовки',price:Number(form.price),size:form.size,description:form.description,image_url:form.image_url,is_active:true};const result=form.id?await supabase.from('products').update(payload).eq('id',form.id):await supabase.from('products').insert(payload);if(result.error)say(result.error.message);else{setForm(null);load();say('Товар сохранён')}}
  async function deleteProduct(id){if(!confirm('Удалить этот товар?'))return;const {error}=await supabase.from('products').delete().eq('id',id);if(error)say(error.message);else{load();say('Товар удалён')}}
