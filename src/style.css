@@ -1587,28 +1587,26 @@ footer p, footer small { color: #888; font-size: 11px; }
     animation: none;
   }
 }
-/* STREETPROOF — RED BRUSH TYPOGRAPHY */
+/* STREETPROOF — BRUSH STREET */
 
 .hero-smoke h1 span {
-  position: relative;
   display: inline-block;
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-size: 1.3em;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.055em;
+  position: relative;
+  font-family: 'Knewave', sans-serif;
+  font-size: 1.18em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.045em;
   line-height: 1;
   color: #ef233c;
-  -webkit-text-stroke: 0.5px #ff5367;
+  transform: rotate(-2deg);
   text-shadow:
-    0 2px 0 #8c0b1e,
-    0 0 14px rgba(239, 35, 60, .25);
-  transform: rotate(-4deg) skewX(-5deg);
-  transform-origin: left center;
+    0 2px 0 #850919,
+    0 0 15px rgba(239, 35, 60, .2);
 }
 
 @media (max-width: 700px) {
   .hero-smoke h1 span {
-    font-size: 1.15em;
+    font-size: 1.08em;
   }
 }
