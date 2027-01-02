@@ -723,6 +723,14 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
               <div className="order-details-content">
                 <p><b>Телефон:</b> {order.phone||order.contact}</p>
                 <p><b>Город:</b> {order.city||order.delivery_address}</p>
+               <p>
+  <b>Способ доставки:</b>{' '}
+  {({
+    cdek: 'СДЭК',
+    russian_post: 'Почта России',
+    yandex: 'Яндекс Доставка'
+  }[order.delivery_method] || 'Не выбран')}
+</p>
                 <p><b>Комментарий:</b> {order.comment||'Нет'}</p>
                 <p><b>Состав заказа:</b></p>
                 {(order.items||[]).map((item,i)=>
