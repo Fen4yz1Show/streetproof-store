@@ -19,6 +19,8 @@ const [products,setProducts]=useState([]),[cart,setCart]=useState(()=>{try{retur
 const [admin,setAdmin]=useState(false),[user,setUser]=useState(null),[loginOpen,setLoginOpen]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[registerOpen,setRegisterOpen]=useState(false),[accountOpen,setAccountOpen]=useState(false),[customerLoginOpen,setCustomerLoginOpen]=useState(false);
  const [orderChannel,setOrderChannel]=useState('telegram');
  const [accountTab,setAccountTab]=useState('orders');
+ const [telegramLinkLoading,setTelegramLinkLoading]=useState(false);
+const [telegramLinkUrl,setTelegramLinkUrl]=useState('');
  const [deliveryMethod,setDeliveryMethod]=useState('cdek');
 const [ordersLoading,setOrdersLoading]=useState(false);
  const [orders,setOrders]=useState([]);
