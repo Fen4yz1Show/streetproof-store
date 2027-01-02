@@ -461,63 +461,69 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   <div className="hero-crown">
     <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="crownMetal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stopColor="#ffffff"/>
-      <stop offset="25%" stopColor="#777777"/>
-      <stop offset="48%" stopColor="#eeeeee"/>
-      <stop offset="72%" stopColor="#555555"/>
-      <stop offset="100%" stopColor="#c8c8c8"/>
-    </linearGradient>
-
-    <linearGradient id="crownRuby" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stopColor="#ff7777"/>
-      <stop offset="50%" stopColor="#ef233c"/>
-      <stop offset="100%" stopColor="#65000d"/>
-    </linearGradient>
-
-    <filter id="crownShadow">
-      <feGaussianBlur stdDeviation="7"/>
+    <filter id="brushTexture">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.035"
+        numOctaves="2"
+        seed="8"
+        result="noise"
+      />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="5"
+      />
     </filter>
   </defs>
 
-  <ellipse cx="160" cy="199" rx="105" ry="13"
-    fill="#ef233c" opacity=".18" filter="url(#crownShadow)"/>
+  <g filter="url(#brushTexture)" fill="none"
+     strokeLinecap="round" strokeLinejoin="round">
 
-  <path
-    d="M45 75 L91 111 L119 35 L160 105 L201 35 L229 111 L275 75 L248 178 Q160 205 72 178 Z"
-    fill="url(#crownMetal)"
-    stroke="#ffffff"
-    strokeWidth="4"
-    strokeLinejoin="round"
-  />
+    <path
+      d="M43 69 Q65 94 91 119 L116 35
+         L158 105 L203 28 L229 116
+         Q253 88 278 67 L245 178
+         Q160 211 73 177 Z"
+      stroke="#eeeeee"
+      strokeWidth="17"
+    />
 
-  <path
-    d="M61 151 Q160 177 259 151 L248 190 Q160 215 72 190 Z"
-    fill="url(#crownMetal)"
-    stroke="#777"
-    strokeWidth="3"
-  />
+    <path
+      d="M52 72 Q80 111 99 126
+         M119 43 L153 110
+         M203 39 L170 109
+         M225 124 Q252 96 270 78"
+      stroke="#ffffff"
+      strokeWidth="7"
+    />
 
-  <path d="M78 163 Q160 185 242 163"
-    fill="none" stroke="#fff" strokeWidth="3" opacity=".65"/>
+    <path
+      d="M75 183 Q157 207 245 181"
+      stroke="#ffffff"
+      strokeWidth="12"
+    />
 
-  <path
-    d="M160 111 L176 130 L160 151 L144 130 Z"
-    fill="url(#crownRuby)"
-    stroke="#ffb0b0"
-    strokeWidth="2"
-  />
+    <path
+      d="M91 145 Q158 166 232 144"
+      stroke="#999999"
+      strokeWidth="5"
+    />
 
-  <path d="M160 114 L160 149"
-    stroke="#ffcccc" strokeWidth="1.5" opacity=".8"/>
+    <path
+      d="M111 194 Q157 204 205 193"
+      stroke="#ef233c"
+      strokeWidth="5"
+    />
 
-  <path d="M91 111 L111 141 M119 35 L137 113 M201 35 L183 113 M229 111 L209 141"
-    stroke="#fff" strokeWidth="3" opacity=".65" fill="none"/>
+    <path
+      d="M52 57 L69 81 M272 55 L253 82
+         M115 24 L125 45 M207 19 L197 44"
+      stroke="#ffffff"
+      strokeWidth="4"
+    />
 
-  <circle cx="119" cy="35" r="5" fill="#fff"/>
-  <circle cx="201" cy="35" r="5" fill="#fff"/>
-  <circle cx="45" cy="75" r="4" fill="#fff"/>
-  <circle cx="275" cy="75" r="4" fill="#fff"/>
+  </g>
 </svg>
 
     <div className="hero-crown-caption">
