@@ -1268,5 +1268,40 @@ footer p, footer small { color: #888; font-size: 11px; }
   border-color: var(--red);
   color: #fff;
 }
+/* STREETPROOF — HERO BANNER */
 
+.hero-reference {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 48.85vw;
+  min-height: 500px;
+  padding: 0;
+  overflow: hidden;
+  background-image: url('/wide_dark_high_contrast_modern_website_hero_bann.png');
+  background-size: 100% auto;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-color: #000;
+}
+
+.hero-reference-cta {
+  position: absolute;
+  left: 3.5%;
+  top: 63.5%;
+  width: 22.5%;
+  height: 10%;
+  display: block;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.hero-reference-cta:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.catalog {
+  padding-top: 45px;
+}
 
