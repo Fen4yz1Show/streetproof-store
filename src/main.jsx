@@ -13,7 +13,9 @@ const demo=[
  {id:'demo3',name:'Urban Shadow',brand:'Nike',price:8290,size:'40–46',description:'Выразительный силуэт и комфорт',image_url:'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=900',is_active:true}
 ];
 function App(){
- const [products,setProducts]=useState([]),[cart,setCart]=useState([]),[search,setSearch]=useState(''),[brand,setBrand]=useState('Все'),[loading,setLoading]=useState(true),[notice,setNotice]=useState('');
+ 
+const [products,setProducts]=useState([]),[cart,setCart]=useState(()=>{try{return JSON.parse(localStorage.getItem('streetproof-cart')||'[]')}catch{return []}}),[search,setSearch]=useState(''),[brand,setBrand]=useState('Все'),[loading,setLoading]=useState(true),[notice,setNotice]=useState('');
+
 const [admin,setAdmin]=useState(false),[user,setUser]=useState(null),[loginOpen,setLoginOpen]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[registerOpen,setRegisterOpen]=useState(false),[accountOpen,setAccountOpen]=useState(false),[customerLoginOpen,setCustomerLoginOpen]=useState(false);
 const [ordersLoading,setOrdersLoading]=useState(false);
  const [orders,setOrders]=useState([]);
