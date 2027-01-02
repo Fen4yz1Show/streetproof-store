@@ -17,6 +17,7 @@ function App(){
 const [products,setProducts]=useState([]),[cart,setCart]=useState(()=>{try{return JSON.parse(localStorage.getItem('streetproof-cart')||'[]')}catch{return []}}),[search,setSearch]=useState(''),[brand,setBrand]=useState('Все'),[loading,setLoading]=useState(true),[notice,setNotice]=useState('');
 
 const [admin,setAdmin]=useState(false),[user,setUser]=useState(null),[loginOpen,setLoginOpen]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[registerOpen,setRegisterOpen]=useState(false),[accountOpen,setAccountOpen]=useState(false),[customerLoginOpen,setCustomerLoginOpen]=useState(false);
+ const [orderChannel,setOrderChannel]=useState('telegram');
 const [ordersLoading,setOrdersLoading]=useState(false);
  const [orders,setOrders]=useState([]);
  const [customerOrders,setCustomerOrders]=useState([]);
