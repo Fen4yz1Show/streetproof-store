@@ -37,6 +37,7 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
  const [categoryFilter,setCategoryFilter]=useState('Все');
  const [selectedProduct,setSelectedProduct]=useState(null);
  const [selectedSize,setSelectedSize]=useState('');
+ const [selectedImageIndex,setSelectedImageIndex]=useState(0);
  const say=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
  function getProductImages(product) {
   if (Array.isArray(product?.image_urls)) {
