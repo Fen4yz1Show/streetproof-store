@@ -1436,7 +1436,156 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   <option value="Футболки">Футболки</option>
   <option value="Худи">Худи</option>
   <option value="Аксессуары">Аксессуары</option>
-</select><input type="number" placeholder="Цена, ₽" value={form.price} onChange={e=>setForm({...form,price:e.target.value})} required/><input placeholder="Размеры (например 40–45)" value={form.size} onChange={e=>setForm({...form,size:e.target.value})}/><input placeholder="Ссылка на фото" value={form.image_url} onChange={e=>setForm({...form,image_url:e.target.value})}/><textarea placeholder="Описание" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/><button className="primary">Сохранить товар</button></form></div>}
+</select>
+
+<input
+  type="number"
+  placeholder="Цена, ₽"
+  value={form.price}
+  onChange={e=>setForm({...form,price:e.target.value})}
+  required
+/>
+
+<input
+  placeholder="Размеры (например 40–45)"
+  value={form.size}
+  onChange={e=>setForm({...form,size:e.target.value})}
+/>
+
+<div className="admin-image-uploader">
+
+  <label>ФОТОГРАФИИ ТОВАРА</label>
+
+  <p>
+    Добавь до 5 фотографий. Первое фото будет отображаться в каталоге.
+  </p>
+
+  <div className="admin-image-grid">
+
+    {(form.image_urls?.length
+      ? form.image_urls
+      : (form.image_url ? [form.image_url] : [])
+    ).map((image,index)=>(
+      <div className="admin-image-thumb" key={image+index}>
+
+        <img src={image} alt={`Фото ${index+1}`}/>
+
+        {index===0&&(
+          <span className="admin-image-main">ГЛАВНОЕ</span>
+        )}
+
+        <button
+          type="button"
+          className="admin-image-remove"
+          onClick={()=>{
+            const images=form.image_urls?.length
+              ? form.image_urls
+              : (form.image_url?[form.image_url]:[]);
+
+            const updated=images.filter((_,i)=>i!==index);
+
+            setForm({
+              ...form,
+              image_urls:updated,
+              image_url:updated[0]||''
+            });
+          }}
+        >
+          <X size={14}/>
+        </button>
+
+      </div>
+    ))}
+
+  </div>
+
+  <label
+    htmlFor="product-images"
+    className="admin-image-select"
+  >
+    <Plus size={18}/>
+    ВЫБРАТЬ ФОТОГРАФИИ
+  </label>
+
+  <input
+    id="product-images"
+    type="file"
+    accept="image/jpeg,image/png,image/webp"
+    multiple
+    disabled={
+      (form.image_urls?.length || (form.image_url?1:0)) +
+      (form.newImages?.length || 0) >= 5
+    }
+    onChange={e=>{
+      const currentImages=form.image_urls?.length
+        ? form.image_urls
+        : (form.image_url?[form.image_url]:[]);
+
+      const existingFiles=form.newImages||[];
+      const available=Math.max(
+        0,
+        5-currentImages.length-existingFiles.length
+      );
+
+      const selected=Array.from(e.target.files||[]);
+
+      if(selected.length>available){
+        say(`Можно добавить ещё ${available} фото`);
+      }
+
+      setForm({
+        ...form,
+        newImages:[
+          ...existingFiles,
+          ...selected.slice(0,available)
+        ]
+      });
+
+      e.target.value='';
+    }}
+  />
+
+  {(form.newImages||[]).length>0&&(
+    <div className="admin-image-files">
+      {form.newImages.map((file,index)=>(
+        <div key={index}>
+          <Package size={14}/>
+          {file.name}
+
+          <button
+            type="button"
+            onClick={()=>{
+              setForm({
+                ...form,
+                newImages:form.newImages.filter((_,i)=>i!==index)
+              });
+            }}
+          >
+            <X size={13}/>
+          </button>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <small>
+    JPG, PNG, WEBP · До 5 МБ на фотографию · Всего до 5 фото
+  </small>
+
+</div>
+
+<textarea
+  placeholder="Описание"
+  value={form.description}
+  onChange={e=>setForm({...form,description:e.target.value})}
+/>
+
+<button className="primary">
+  Сохранить товар
+</button>
+
+</form>
+</div>}
 {checkout&&
   <div className="overlay" onClick={()=>setCheckout(false)}>
     <form
