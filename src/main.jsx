@@ -230,6 +230,7 @@ async function sendOrder(e) {
     product_id: p.id,
     name: p.name,
     price: Number(p.price),
+   size: p.size,
     qty: p.qty
   }));
 
