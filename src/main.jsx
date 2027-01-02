@@ -432,7 +432,33 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
 
 {mobileMenu&&<div className="mobilelinks"><a href="#catalog" onClick={()=>setMobileMenu(false)}>Каталог</a><a href="#about" onClick={()=>setMobileMenu(false)}>О магазине</a><a href="#reviews" onClick={()=>setMobileMenu(false)}>Отзывы</a><a href="#contacts" onClick={()=>setMobileMenu(false)}>Контакты</a></div>}
  <main id="home"><section className="hero hero-smoke">
-  <div className="hero-smoke-layer"></div>
+  <div className="hero-smoke-layer" aria-hidden="true">
+
+  <svg className="smoke-filter-defs" xmlns="http://www.w3.org/2000/svg">
+    <filter id="streetproofSmokeFilter" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.012 0.035"
+        numOctaves="3"
+        seed="8"
+        result="noise"
+      />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="35"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+  </svg>
+
+  <div className="smoke-cloud smoke-cloud-back"></div>
+  <div className="smoke-cloud smoke-cloud-front"></div>
+  <div className="smoke-wisp smoke-wisp-one"></div>
+  <div className="smoke-wisp smoke-wisp-two"></div>
+
+</div>
 
   <div className="hero-copy hero-copy-smoke">
     <div className="eyebrow">YOUR STYLE. YOUR RULES.</div>
