@@ -1238,7 +1238,7 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
         </div>
       )}
 
-      {accountTab === 'profile' && (
+     {accountTab === 'profile' && (
   <div className="account-tab-content account-profile-content">
 
     <h3>МОЙ ПРОФИЛЬ</h3>
@@ -1254,6 +1254,47 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
         <span>ТИП АККАУНТА</span>
         <strong>Покупатель StreetProof</strong>
       </div>
+
+    </div>
+
+    <div className="account-telegram-connect">
+
+      <div className="account-telegram-heading">
+        <Send size={23}/>
+
+        <div>
+          <strong>TELEGRAM УВЕДОМЛЕНИЯ</strong>
+          <p>Получай новости о статусе своих заказов.</p>
+        </div>
+      </div>
+
+      <button
+        className="primary account-telegram-button"
+        type="button"
+        disabled={telegramLinkLoading}
+        onClick={createTelegramLink}
+      >
+        <Send size={17}/>
+        {telegramLinkLoading
+          ? 'Создаём ссылку...'
+          : 'Подключить Telegram'}
+      </button>
+
+      {telegramLinkUrl && (
+        <a
+          className="account-telegram-link"
+          href={telegramLinkUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Открыть Telegram и подключить бота
+          <ArrowRight size={16}/>
+        </a>
+      )}
+
+      <small>
+        После перехода нажми Start в Telegram для завершения подключения.
+      </small>
 
     </div>
 
