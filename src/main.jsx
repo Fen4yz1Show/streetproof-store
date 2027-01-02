@@ -207,6 +207,16 @@ const averageRating = approvedReviews.length
   : '0.0';
  
 const reviewCount = approvedReviews.length;
+ const selectedProductImages = selectedProduct
+  ? (
+      Array.isArray(selectedProduct.image_urls) &&
+      selectedProduct.image_urls.filter(Boolean).length > 0
+        ? selectedProduct.image_urls.filter(Boolean).slice(0, 5)
+        : selectedProduct.image_url
+          ? [selectedProduct.image_url]
+          : []
+    )
+  : [];
  function getProductSizes(value) {
   return String(value || '').split(/[;,]+/).flatMap(part => {
     const range = part.match(/^\s*(\d+)\s*[-–—]\s*(\d+)\s*$/);
