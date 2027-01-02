@@ -28,6 +28,7 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
  const [mobileMenu,setMobileMenu]=useState(false);
  const [categoryFilter,setCategoryFilter]=useState('Все');
  const [selectedProduct,setSelectedProduct]=useState(null);
+ const [selectedSize,setSelectedSize]=useState('');
  const say=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
  async function load(){if(!supabase){setProducts(demo);setLoading(false);return}const {data,error}=await supabase.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){say('Не удалось загрузить каталог: '+error.message);setProducts(demo)}else setProducts(data||[]);setLoading(false)}async function loadOrders() {
   if (!supabase || !admin) return;
