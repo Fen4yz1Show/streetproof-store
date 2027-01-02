@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Knewave&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 :root {
   font-family: Manrope, Arial, sans-serif;
@@ -1587,102 +1587,13 @@ footer p, footer small { color: #888; font-size: 11px; }
     animation: none;
   }
 }
-/* STREETPROOF — SCRATCHED RED BRUSH */
-
 .hero-smoke h1 span {
-  position: relative;
   display: inline-block;
-  isolation: isolate;
-
-  font-family: 'Knewave', sans-serif;
-  font-size: 1.18em;
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 1;
-
   color: #ef233c;
-
-  /* Более тонкий визуальный контур */
-  -webkit-text-stroke: 1px #080808;
-  paint-order: fill stroke;
-
-  text-shadow:
-    0 2px 0 #850919,
-    0 0 12px rgba(239, 35, 60, .2);
-
-  transform: rotate(-2deg);
-}
-
-/* Острые кистевые мазки по краям */
-.hero-smoke h1 span::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: -5% -5%;
-  pointer-events: none;
-
-  background:
-    linear-gradient(155deg,
-      transparent 42%,
-      #ef233c 44% 57%,
-      transparent 60%
-    ) left 4% top 17% / 35px 17px no-repeat,
-
-    linear-gradient(340deg,
-      transparent 40%,
-      #ef233c 43% 56%,
-      transparent 59%
-    ) right 2% bottom 16% / 40px 15px no-repeat,
-
-    linear-gradient(165deg,
-      transparent 43%,
-      #ff5367 46% 52%,
-      transparent 56%
-    ) left 35% bottom 4% / 30px 9px no-repeat;
-}
-
-/* Чёрные царапины внутри букв */
-.hero-smoke h1 span::after {
-  content: "STREET.";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-
-  display: block;
-  white-space: nowrap;
-
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-
-  background:
-    linear-gradient(112deg,
-      transparent 0 19%,
-      #080808 19.3% 19.9%,
-      transparent 20.2%
-    ),
-    linear-gradient(72deg,
-      transparent 0 51%,
-      #080808 51.3% 51.8%,
-      transparent 52.1%
-    ),
-    linear-gradient(118deg,
-      transparent 0 79%,
-      #080808 79.3% 79.8%,
-      transparent 80.1%
-    );
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  opacity: .8;
-}
-
-@media (max-width: 700px) {
-  .hero-smoke h1 span {
-    font-size: 1.08em;
-  }
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -3px;
+  transform: skew(-8deg) rotate(-3deg);
+  text-shadow: 0 5px 25px rgba(239,35,60,.25);
 }
