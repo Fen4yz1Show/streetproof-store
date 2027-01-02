@@ -899,32 +899,70 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   </div>
 </section>
 </main>
- <footer id="contacts">
-  <a className="logo" href="#home">
-    STREET<span>PROOF</span><i>®</i>
-  </a>
+<footer id="contacts" className="site-footer">
+  <div className="footer-inner">
 
-  <p>Твой стиль. Твои правила.</p>
+    <div className="footer-brand">
+      <a className="logo" href="#home">
+        STREET<span>PROOF</span><i>®</i>
+      </a>
+      <p>Твой стиль. Твои правила.</p>
+    </div>
 
-  <div className="social">
-    <a
-      href="https://t.me/narcissistic666"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      <Send/> Telegram
-    </a>
+    <div className="footer-contact-heading">
+      <div className="eyebrow">STAY CONNECTED</div>
+      <h2>ВСЕГДА НА СВЯЗИ<span>.</span></h2>
+      <p>Есть вопросы? Напиши нам. Мы поможем с выбором и заказом.</p>
+    </div>
 
-    <a
-      href="https://vk.ru/bs_seller1"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      ВКонтакте
-    </a>
+    <div className="footer-contact-grid">
+
+      <a
+        className="footer-contact-card footer-telegram"
+        href="https://t.me/narcissistic666"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div className="footer-contact-symbol">
+          <Send size={25}/>
+        </div>
+
+        <div className="footer-contact-info">
+          <span>TELEGRAM</span>
+          <strong>Написать в Telegram</strong>
+          <small>@narcissistic666</small>
+        </div>
+
+        <ArrowRight className="footer-contact-arrow" size={22}/>
+      </a>
+
+      <a
+        className="footer-contact-card footer-vk"
+        href="https://vk.ru/bs_seller1"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div className="footer-contact-symbol footer-vk-symbol">
+          VK
+        </div>
+
+        <div className="footer-contact-info">
+          <span>ВКОНТАКТЕ</span>
+          <strong>Написать ВКонтакте</strong>
+          <small>bs_seller1</small>
+        </div>
+
+        <ArrowRight className="footer-contact-arrow" size={22}/>
+      </a>
+
+    </div>
+
+    <div className="footer-bottom">
+      <small>© 2027 STREETPROOF</small>
+      <span>YOUR STYLE. YOUR RULES.</span>
+    </div>
+
   </div>
-
-  <small>© 2027 STREETPROOF</small>
 </footer>
 
 {notice&&<div className="toast">{notice}</div>}
