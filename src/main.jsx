@@ -173,6 +173,9 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
   if(admin) loadOrders();
 },[admin]);
  useEffect(()=>{
+  localStorage.setItem('streetproof-cart',JSON.stringify(cart));
+},[cart]);
+ useEffect(()=>{
   if(user && !admin) loadCustomerOrders();
   else setCustomerOrders([]);
 },[user,admin]);
