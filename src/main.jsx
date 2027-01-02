@@ -196,10 +196,79 @@ function add(p, size){
 
   say('Добавлено в корзину');
 }
- async function signIn(e){e.preventDefault();if(!supabase)return say('Сначала подключим Supabase в настройках проекта');const {error}=await supabase.auth.signInWithPassword({email,password});if(error)say(error.message);else{setLoginOpen(false);setPassword('');say('Вход выполнен')}}
- async function saveProduct(e){e.preventDefault();if(!supabase)return say('Подключите Supabase');const payload={name:form.name,brand:form.brand,category:form.category||'Кроссовки',price:Number(form.price),size:form.size,description:form.description,image_url:form.image_url,is_active:true};const result=form.id?await supabase.from('products').update(payload).eq('id',form.id):await supabase.from('products').insert(payload);if(result.error)say(result.error.message);else{setForm(null);load();say('Товар сохранён')}}
- async function deleteProduct(id){if(!confirm('Удалить этот товар?'))return;const {error}=await supabase.from('products').delete().eq('id',id);if(error)say(error.message);else{load();say('Товар удалён')}}
- async function updateOrderStatus(id, status) {
+ async function signIn(e){
+  e.preventDefault();
+
+  if(!supabase) return say('Сначала подключим Supabase в настройках проекта');
+
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+
+  if(error){
+    say(error.message);
+  } else {
+    setLoginOpen(false);
+    setPassword('');
+    say('Вход выполнен');
+  }
+}
+
+async function signOut(){
+  const {error}=await supabase.auth.signOut();
+
+  if(error){
+    say('Не удалось выйти: '+error.message);
+    return;
+  }
+
+  setAdmin(false);
+  setUser(null);
+  setPassword('');
+  say('Ты вышел из админки');
+}
+
+async function saveProduct(e){
+  e.preventDefault();
+
+  if(!supabase) return say('Подключите Supabase');
+
+  const payload={
+    name:form.name,
+    brand:form.brand,
+    category:form.category||'Кроссовки',
+    price:Number(form.price),
+    size:form.size,
+    description:form.description,
+    image_url:form.image_url,
+    is_active:true
+  };
+
+  const result=form.id
+    ? await supabase.from('products').update(payload).eq('id',form.id)
+    : await supabase.from('products').insert(payload);
+
+  if(result.error){
+    say(result.error.message);
+  } else {
+    setForm(null);
+    load();
+    say('Товар сохранён');
+  }
+}
+
+async function deleteProduct(id){
+  if(!confirm('Удалить этот товар?')) return;
+
+  const {error}=await supabase.from('products').delete().eq('id',id);
+
+  if(error){
+    say(error.message);
+  } else {
+    load();
+    say('Товар удалён');
+  }
+}
+
+async function updateOrderStatus(id, status) {
   const { error } = await supabase
     .from('orders')
     .update({ status })
