@@ -1599,3 +1599,15 @@ footer p, footer small { color: #888; font-size: 11px; }
   transform: skew(-8deg) rotate(-3deg);
   text-shadow: 0 5px 25px rgba(239,35,60,.25);
 }
+/* STREETPROOF — MATCH BOTH WORDS */
+
+.hero-smoke h1 span {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  line-height: inherit !important;
+  font-style: normal !important;
+  transform: none !important;
+
+  color: #ef233c !important;
+  text-shadow: 0 0 15px rgba(239, 35, 60, .2);
+}
