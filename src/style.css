@@ -1375,13 +1375,15 @@ footer p, footer small { color: #888; font-size: 11px; }
 
 .hero-smoke h1 span {
   display: inline-block;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-style: normal;
+  letter-spacing: inherit;
+  line-height: inherit;
   color: #ef233c;
-  font-family: "Brush Script MT", "Segoe Script", cursive;
-  font-style: italic;
-  font-weight: 900;
-  letter-spacing: -3px;
-  transform: skew(-8deg) rotate(-3deg);
-  text-shadow: 0 5px 25px rgba(239,35,60,.25);
+  transform: none;
+  text-shadow: 0 0 15px rgba(239, 35, 60, .2);
 }
 
 .hero-crown {
