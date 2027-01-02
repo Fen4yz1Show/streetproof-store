@@ -40,11 +40,15 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
  const [selectedImageIndex,setSelectedImageIndex]=useState(0);
  const say=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
  function getProductImages(product) {
-  if (Array.isArray(product?.image_urls)) {
-    return product.image_urls.filter(Boolean);
-  }
+  const images = Array.isArray(product?.image_urls)
+    ? product.image_urls.filter(Boolean).slice(0, 5)
+    : [];
 
-  return product?.image_url ? [product.image_url] : [];
+  return images.length
+    ? images
+    : product?.image_url
+      ? [product.image_url]
+      : [];
 }
  async function load(){if(!supabase){setProducts(demo);setLoading(false);return}const {data,error}=await supabase.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){say('Не удалось загрузить каталог: '+error.message);setProducts(demo)}else setProducts(data||[]);setLoading(false)}async function loadOrders() {
   if (!supabase || !admin) return;
