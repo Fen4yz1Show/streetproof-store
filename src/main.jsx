@@ -461,66 +461,116 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   <div className="hero-crown">
     <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <filter id="brushTexture">
+    <linearGradient id="spCrownWhite" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stopColor="#ffffff"/>
+      <stop offset="55%" stopColor="#eeeeee"/>
+      <stop offset="100%" stopColor="#a8a8a8"/>
+    </linearGradient>
+
+    <linearGradient id="spCrownRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stopColor="#ff5367"/>
+      <stop offset="55%" stopColor="#ef233c"/>
+      <stop offset="100%" stopColor="#930018"/>
+    </linearGradient>
+
+    <filter id="spCrownBrush">
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.035"
+        baseFrequency="0.045"
         numOctaves="2"
-        seed="8"
+        seed="12"
         result="noise"
       />
       <feDisplacementMap
         in="SourceGraphic"
         in2="noise"
-        scale="5"
+        scale="2.5"
       />
     </filter>
   </defs>
 
-  <g filter="url(#brushTexture)" fill="none"
-     strokeLinecap="round" strokeLinejoin="round">
+  <g filter="url(#spCrownBrush)">
 
+    {/* Основной острый силуэт */}
     <path
-      d="M43 69 Q65 94 91 119 L116 35
-         L158 105 L203 28 L229 116
-         Q253 88 278 67 L245 178
-         Q160 211 73 177 Z"
-      stroke="#eeeeee"
-      strokeWidth="17"
-    />
-
-    <path
-      d="M52 72 Q80 111 99 126
-         M119 43 L153 110
-         M203 39 L170 109
-         M225 124 Q252 96 270 78"
-      stroke="#ffffff"
-      strokeWidth="7"
-    />
-
-    <path
-      d="M75 183 Q157 207 245 181"
-      stroke="#ffffff"
-      strokeWidth="12"
-    />
-
-    <path
-      d="M91 145 Q158 166 232 144"
-      stroke="#999999"
-      strokeWidth="5"
-    />
-
-    <path
-      d="M111 194 Q157 204 205 193"
+      d="M35 55
+         L91 101
+         L118 17
+         L160 91
+         L202 17
+         L229 101
+         L285 55
+         L250 181
+         L70 181 Z"
+      fill="url(#spCrownWhite)"
       stroke="#ef233c"
-      strokeWidth="5"
+      strokeWidth="7"
+      strokeLinejoin="miter"
+    />
+
+    {/* Внутренние острые вырезы */}
+    <path
+      d="M93 108 L118 39 L145 111 Z"
+      fill="#080808"
     />
 
     <path
-      d="M52 57 L69 81 M272 55 L253 82
-         M115 24 L125 45 M207 19 L197 44"
+      d="M175 111 L202 39 L227 108 Z"
+      fill="#080808"
+    />
+
+    {/* Красная нижняя часть */}
+    <path
+      d="M70 154
+         Q160 171 250 154
+         L241 187
+         Q160 211 79 187 Z"
+      fill="url(#spCrownRed)"
+      stroke="#ffffff"
+      strokeWidth="3"
+    />
+
+    {/* Центральный рубин */}
+    <path
+      d="M160 112 L180 134 L160 157 L140 134 Z"
+      fill="url(#spCrownRed)"
+      stroke="#ffffff"
+      strokeWidth="3"
+    />
+
+    <path
+      d="M160 116 L160 153 L180 134 Z"
+      fill="#ff8190"
+      opacity=".65"
+    />
+
+    {/* Белые блики */}
+    <path
+      d="M48 62 L89 96
+         M119 29 L151 88
+         M201 29 L169 88
+         M272 62 L231 96"
+      fill="none"
       stroke="#ffffff"
       strokeWidth="4"
+      strokeLinecap="round"
+    />
+
+    {/* Кистевые акценты */}
+    <path
+      d="M48 195 Q105 216 160 207"
+      fill="none"
+      stroke="#ef233c"
+      strokeWidth="5"
+      strokeLinecap="round"
+    />
+
+    <path
+      d="M174 207 Q220 207 268 190"
+      fill="none"
+      stroke="#ffffff"
+      strokeWidth="4"
+      strokeLinecap="round"
     />
 
   </g>
