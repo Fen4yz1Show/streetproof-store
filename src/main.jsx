@@ -1057,16 +1057,16 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
 {customerLoginOpen&&<div className="overlay" onClick={()=>setCustomerLoginOpen(false)}><form className="modal" onSubmit={customerSignIn} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setCustomerLoginOpen(false)}><X/></button><h2>ВХОД В АККАУНТ</h2><p>Войди, чтобы следить за своими заказами.</p><input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Пароль" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary">Войти</button><p>Ещё нет аккаунта? <button type="button" onClick={()=>{setCustomerLoginOpen(false);setRegisterOpen(true)}}>Зарегистрироваться</button></p></form></div>}
  {registerOpen&&<div className="overlay" onClick={()=>setRegisterOpen(false)}><form className="modal" onSubmit={signUp} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setRegisterOpen(false)}><X/></button><h2>РЕГИСТРАЦИЯ</h2><p>Создай аккаунт StreetProof, чтобы следить за заказами.</p><input type="email" placeholder="Твой Email" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Пароль (минимум 6 символов)" value={password} onChange={e=>setPassword(e.target.value)} minLength={6} required/><button className="primary">Зарегистрироваться</button><p>Уже есть аккаунт? <button type="button" onClick={()=>{setRegisterOpen(false);setCustomerLoginOpen(true)}}>Войти</button></p></form></div>}
 
-{accountOpen&&
-  <div className="overlay" onClick={()=>setAccountOpen(false)}>
-    <div className="modal account-modal" onClick={e=>e.stopPropagation()}>
+{accountOpen && (
+  <div className="overlay" onClick={() => setAccountOpen(false)}>
+    <div className="modal account-modal" onClick={e => e.stopPropagation()}>
 
       <button
         type="button"
         className="close"
-        onClick={()=>setAccountOpen(false)}
+        onClick={() => setAccountOpen(false)}
       >
-        <X/>
+        <X />
       </button>
 
       <div className="account-heading">
@@ -1078,81 +1078,112 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
       <div className="account-tabs">
         <button
           type="button"
-          className={accountTab==='orders'?'account-tab active':'account-tab'}
-          onClick={()=>setAccountTab('orders')}
+          className={accountTab === 'orders' ? 'account-tab active' : 'account-tab'}
+          onClick={() => setAccountTab('orders')}
         >
-          <Package size={17}/> Мои заказы
+          <Package size={17} /> Мои заказы
         </button>
 
         <button
           type="button"
-          className={accountTab==='profile'?'account-tab active':'account-tab'}
-          onClick={()=>setAccountTab('profile')}
+          className={accountTab === 'profile' ? 'account-tab active' : 'account-tab'}
+          onClick={() => setAccountTab('profile')}
         >
-          <LogIn size={17}/> Профиль
+          <LogIn size={17} /> Профиль
         </button>
       </div>
 
-      {accountTab==='orders'&&
+      {accountTab === 'orders' && (
         <div className="account-tab-content">
 
           <h3>МОИ ЗАКАЗЫ</h3>
 
-          {ordersLoading ?
+          {ordersLoading ? (
             <p className="empty">Загружаем заказы...</p>
-          :
-            customerOrders.length===0 ?
-              <p className="empty">У тебя пока нет заказов.</p>
-            :
-              customerOrders.map(order=>
-                <div className="order-card" key={order.id}>
+          ) : customerOrders.length === 0 ? (
+            <p className="empty">У тебя пока нет заказов.</p>
+          ) : (
+            customerOrders.map(order => (
+              <div className="order-card" key={order.id}>
 
-                  <b>Заказ №{order.id?.slice(0,8).toUpperCase()}</b>
+                <b>
+                  Заказ №{order.id?.slice(0, 8).toUpperCase()}
+                </b>
 
-                  <p>
-                    Дата: {order.created_at
-                      ? new Date(order.created_at).toLocaleDateString('ru-RU')
-                      : '—'}
-                  </p>
+                <p>
+                  Дата: {order.created_at
+                    ? new Date(order.created_at).toLocaleDateString('ru-RU')
+                    : '—'}
+                </p>
 
-                  <p>
-                    Статус: {({
-                      new:'Новый',
-                      confirmed:'Подтверждён',
-                      awaiting_payment:'Ожидает оплаты',
-                      paid:'Оплачен',
-                      shipped:'Отправлен',
-                      delivered:'Доставлен',
-                      cancelled:'Отменён'
-                    }[order.status]||order.status||'Новый')}
-                  </p>
+                <p>
+                  Статус: {({
+                    new: 'Новый',
+                    confirmed: 'Подтверждён',
+                    awaiting_payment: 'Ожидает оплаты',
+                    paid: 'Оплачен',
+                    shipped: 'Отправлен',
+                    delivered: 'Доставлен',
+                    cancelled: 'Отменён'
+                  }[order.status] || order.status || 'Новый')}
+                </p>
 
-                  <p>
-                    Доставка: {({
-                      cdek:'СДЭК',
-                      russian_post:'Почта России',
-                      yandex:'Яндекс Доставка'
-                    }[order.delivery_method]||'Не указана')}
-                  </p>
+                <p>
+                  Доставка: {({
+                    cdek: 'СДЭК',
+                    russian_post: 'Почта России',
+                    yandex: 'Яндекс Доставка'
+                  }[order.delivery_method] || 'Не указана')}
+                </p>
 
-                  <div className="account-order-items">
-                    {(order.items||[]).map((item,i)=>
-                      <p key={i}>
-                        {item.name} · {item.size || 'Размер не указан'} · {item.qty} шт.
-                      </p>
-                    )}
-                  </div>
-
-                  <b className="account-order-total">
-                    {Number(order.total||0).toLocaleString('ru-RU')} ₽
-                  </b>
-
+                <div className="account-order-items">
+                  {(order.items || []).map((item, i) => (
+                    <p key={i}>
+                      {item.name} · {item.size || 'Размер не указан'} · {item.qty} шт.
+                    </p>
+                  ))}
                 </div>
-              )
-          }
+
+                <b className="account-order-total">
+                  {Number(order.total || 0).toLocaleString('ru-RU')} ₽
+                </b>
+
+              </div>
+            ))
+          )}
 
         </div>
-      }
+      )}
+
+      {accountTab === 'profile' && (
+        <div className="account-tab-content">
+
+          <h3>МОЙ ПРОФИЛЬ</h3>
+
+          <div className="account-profile-info">
+            <span>ЭЛЕКТРОННАЯ ПОЧТА</span>
+            <b>{user?.email}</b>
+          </div>
+
+          <div className="account-profile-info">
+            <span>АККАУНТ</span>
+            <b>Покупатель StreetProof</b>
+          </div>
+
+          <button
+            className="primary account-logout"
+            type="button"
+            onClick={customerSignOut}
+          >
+            <LogOut size={17} /> Выйти из аккаунта
+          </button>
+
+        </div>
+      )}
+
+    </div>
+  </div>
+)}
 
       {accountTab==='profile'&&
         <div className="account-tab-content">
