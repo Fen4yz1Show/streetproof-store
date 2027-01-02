@@ -1034,6 +1034,18 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
       />
 
       <div className="order-channel">
+  <p>Выбери способ доставки</p>
+
+  <select
+    value={deliveryMethod}
+    onChange={e=>setDeliveryMethod(e.target.value)}
+  >
+    <option value="cdek">СДЭК</option>
+    <option value="russian_post">Почта России</option>
+    <option value="yandex">Яндекс Доставка</option>
+  </select>
+</div>
+     <div className="order-channel">
         <p>Куда отправить заказ?</p>
 
         <select
