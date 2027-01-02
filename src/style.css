@@ -1826,3 +1826,58 @@ footer p, footer small { color: #888; font-size: 11px; }
   transform: translateY(-2px);
   box-shadow: 0 7px 20px rgba(239,35,60,.2);
 }
+/* STREETPROOF — RED ACCOUNT TABS */
+
+.account-tabs {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  background: #080808 !important;
+  border: 1px solid #292929;
+  border-radius: 10px;
+}
+
+.account-tabs .account-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 13px 10px;
+
+  background: #151515 !important;
+  color: #aaa !important;
+  border: 1px solid #303030 !important;
+  border-radius: 7px;
+
+  font-family: Manrope, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+
+  transition: .25s ease;
+}
+
+.account-tabs .account-tab:hover {
+  background: #241014 !important;
+  color: #fff !important;
+  border-color: #ef233c !important;
+}
+
+.account-tabs .account-tab.active {
+  background: #ef233c !important;
+  color: #fff !important;
+  border-color: #ef233c !important;
+  box-shadow: 0 4px 18px rgba(239, 35, 60, .2);
+}
+
+.account-tabs .account-tab svg {
+  color: inherit;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.account-tabs .account-tab:focus-visible {
+  outline: 2px solid #ef233c;
+  outline-offset: 3px;
+}
