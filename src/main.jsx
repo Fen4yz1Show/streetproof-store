@@ -1114,17 +1114,64 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
                     : '—'}
                 </p>
 
-                <p>
-                  Статус: {({
-                    new: 'Новый',
-                    confirmed: 'Подтверждён',
-                    awaiting_payment: 'Ожидает оплаты',
-                    paid: 'Оплачен',
-                    shipped: 'Отправлен',
-                    delivered: 'Доставлен',
-                    cancelled: 'Отменён'
-                  }[order.status] || order.status || 'Новый')}
-                </p>
+                <div className="account-order-status">
+
+  <div className="account-order-status-heading">
+    <span>СТАТУС ЗАКАЗА</span>
+    <strong className="account-status-label">
+      {({
+        new: 'Новый',
+        confirmed: 'Подтверждён',
+        awaiting_payment: 'Ожидает оплаты',
+        paid: 'Оплачен',
+        shipped: 'Отправлен',
+        delivered: 'Доставлен',
+        cancelled: 'Отменён'
+      }[order.status] || order.status || 'Новый')}
+    </strong>
+  </div>
+
+  {order.status === 'cancelled' ? (
+    <p className="account-order-cancelled">
+      Заказ отменён.
+    </p>
+  ) : (() => {
+    const statusSteps = [
+      { key: 'new', label: 'Принят' },
+      { key: 'confirmed', label: 'Подтверждён' },
+      { key: 'awaiting_payment', label: 'Ожидает оплаты' },
+      { key: 'paid', label: 'Оплачен' },
+      { key: 'shipped', label: 'Отправлен' },
+      { key: 'delivered', label: 'Доставлен' }
+    ];
+
+    const currentIndex = Math.max(
+      0,
+      statusSteps.findIndex(step => step.key === (order.status || 'new'))
+    );
+
+    return (
+      <div className="account-order-progress">
+        {statusSteps.map((step, index) => (
+          <div
+            key={step.key}
+            className={`account-progress-step
+              ${index <= currentIndex ? 'is-complete' : ''}
+              ${index < currentIndex ? 'is-passed' : ''}
+              ${index === currentIndex ? 'is-current' : ''}`}
+          >
+            <span className="account-progress-dot">
+              {index < currentIndex ? '✓' : index + 1}
+            </span>
+
+            <small>{step.label}</small>
+          </div>
+        ))}
+      </div>
+    );
+  })()}
+
+</div>
 
                 <p>
                   Доставка: {({
