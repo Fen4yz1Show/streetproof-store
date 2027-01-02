@@ -375,6 +375,82 @@ async function sendOrder(e) {
     return say('Подключите базу данных перед приёмом заказов');
   }
 
+  if (cart.length === 0) {
+    return say('Корзина пуста');
+  }
+
+  const orderId = crypto.randomUUID();
+
+  const items = cart.map(p => ({
+    product_id: p.id,
+    name: p.name,
+    price: Number(p.price),
+    size: p.size,
+    qty: p.qty
+  }));
+
+  const { error } = await supabase
+    .from('orders')
+    .insert({
+      id: orderId,
+      user_id: user?.id || null,
+      customer_name: customer.name,
+      contact: customer.phone,
+      delivery_address: customer.city,
+      phone: customer.phone,
+      city: customer.city,
+      comment: customer.comment,
+      items,
+      total,
+      status: 'new'
+    });
+
+  if (error) {
+    say('Не удалось отправить заказ: ' + error.message);
+    return;
+  }
+
+  const orderNumber = orderId.slice(0, 8).toUpperCase();
+
+  const message =
+    `Здравствуйте! Хочу подтвердить заказ StreetProof №${orderNumber}.\n\n` +
+    `Имя: ${customer.name}\n` +
+    `Телефон: ${customer.phone}\n` +
+    `Город: ${customer.city}\n` +
+    `Комментарий: ${customer.comment || 'Нет'}\n\n` +
+    `Состав заказа:\n` +
+    items.map(p =>
+      `${p.name} — размер ${p.size || 'не указан'}, ${p.qty} шт. × ${p.price} ₽`
+    ).join('\n') +
+    `\n\nИтого: ${total.toLocaleString('ru-RU')} ₽`;
+
+  setCheckout(false);
+
+  if (orderChannel === 'telegram') {
+
+    window.location.href =
+      'https://t.me/narcissistic666?text=' + encodeURIComponent(message);
+
+  } else {
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Буфер обмена недоступен');
+      }
+
+      await navigator.clipboard.writeText(message);
+
+    } catch (error) {
+      window.prompt(
+        'Скопируй текст заказа и отправь его во ВКонтакте:',
+        message
+      );
+    }
+
+    window.location.href = 'https://vk.ru/bs_seller1';
+  }
+}
+
   const orderId = crypto.randomUUID();
 
   const items = cart.map(p => ({
