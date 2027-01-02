@@ -1095,7 +1095,6 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
 
       {accountTab === 'orders' && (
         <div className="account-tab-content">
-
           <h3>МОИ ЗАКАЗЫ</h3>
 
           {ordersLoading ? (
@@ -1105,7 +1104,6 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
           ) : (
             customerOrders.map(order => (
               <div className="order-card" key={order.id}>
-
                 <b>
                   Заказ №{order.id?.slice(0, 8).toUpperCase()}
                 </b>
@@ -1147,17 +1145,14 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
                 <b className="account-order-total">
                   {Number(order.total || 0).toLocaleString('ru-RU')} ₽
                 </b>
-
               </div>
             ))
           )}
-
         </div>
       )}
 
       {accountTab === 'profile' && (
         <div className="account-tab-content">
-
           <h3>МОЙ ПРОФИЛЬ</h3>
 
           <div className="account-profile-info">
@@ -1177,63 +1172,12 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
           >
             <LogOut size={17} /> Выйти из аккаунта
           </button>
-
         </div>
       )}
 
     </div>
   </div>
 )}
-
-      {accountTab==='profile'&&
-        <div className="account-tab-content">
-
-          <h3>МОЙ ПРОФИЛЬ</h3>
-
-          <div className="account-profile-info">
-            <span>ЭЛЕКТРОННАЯ ПОЧТА</span>
-            <b>{user?.email}</b>
-          </div>
-
-          <div className="account-profile-info">
-            <span>АККАУНТ</span>
-            <b>Покупатель StreetProof</b>
-          </div>
-
-          <button
-            className="primary account-logout"
-            type="button"
-            onClick={customerSignOut}
-          >
-            <LogOut size={17}/> Выйти из аккаунта
-          </button>
-
-        </div>
-      }
-
-    </div>
-  </div>
-}
-
-              <b>
-                Сумма: {Number(order.total||0).toLocaleString('ru-RU')} ₽
-              </b>
-
-            </div>
-          )
-      }
-
-      <button
-        className="primary"
-        type="button"
-        onClick={customerSignOut}
-      >
-        Выйти из аккаунта
-      </button>
-
-    </div>
-  </div>
-}
 
 {form&&<div className="overlay" onClick={()=>setForm(null)}><form className="modal" onSubmit={saveProduct} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setForm(null)}><X/></button><h2>{form.id?'ИЗМЕНИТЬ ТОВАР':'НОВЫЙ ТОВАР'}</h2><input placeholder="Название модели" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/><select value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}><option>Nike</option><option>adidas</option><option>Другие</option></select><select
   value={form.category||'Кроссовки'}
