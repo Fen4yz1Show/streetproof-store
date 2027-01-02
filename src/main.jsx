@@ -169,6 +169,11 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
  useEffect(()=>{
   if(admin) loadOrders();
 },[admin]);
+ useEffect(()=>{
+  if(user && !admin) loadCustomerOrders();
+  else setCustomerOrders([]);
+},[user,admin]);
+
 useEffect(()=>{
   loadReviews();
 },[admin]);
