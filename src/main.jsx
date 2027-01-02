@@ -307,6 +307,7 @@ async function sendOrder(e) {
     .from('orders')
     .insert({
       id: orderId,
+     user_id: user?.id || null,
       customer_name: customer.name,
 contact: customer.phone,
 delivery_address: customer.city,
