@@ -1304,4 +1304,147 @@ footer p, footer small { color: #888; font-size: 11px; }
 .catalog {
   padding-top: 45px;
 }
+/* STREETPROOF — NEW SMOKE HERO */
 
+.hero-smoke {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 30px;
+  min-height: 570px;
+  padding: 65px 8vw;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 50%, #242424 0%, transparent 42%),
+    #050505;
+}
+
+.hero-smoke-layer {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 65% 35%, rgba(220,220,220,.25), transparent 17%),
+    radial-gradient(ellipse at 78% 55%, rgba(180,180,180,.2), transparent 22%),
+    radial-gradient(ellipse at 45% 70%, rgba(150,150,150,.16), transparent 20%),
+    radial-gradient(ellipse at 90% 25%, rgba(200,200,200,.14), transparent 18%);
+  filter: blur(32px);
+  animation: smokeMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes smokeMove {
+  0% {
+    transform: translate(-3%, 2%) scale(1);
+  }
+  100% {
+    transform: translate(3%, -3%) scale(1.15);
+  }
+}
+
+.hero-smoke::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #050505 0%, transparent 65%, rgba(0,0,0,.2));
+}
+
+.hero-copy-smoke {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+}
+
+.hero-smoke h1 {
+  font-size: clamp(58px, 7.5vw, 112px);
+  line-height: .88;
+  letter-spacing: -5px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.hero-smoke h1 span {
+  display: inline-block;
+  color: #ef233c;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -3px;
+  transform: skew(-8deg) rotate(-3deg);
+  text-shadow: 0 5px 25px rgba(239,35,60,.25);
+}
+
+.hero-crown {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-crown svg {
+  width: min(100%, 390px);
+  height: auto;
+  filter: drop-shadow(0 10px 35px rgba(239,35,60,.25));
+  animation: crownFloat 5s ease-in-out infinite;
+}
+
+@keyframes crownFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.hero-crown-caption {
+  margin-top: 20px;
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.hero-smoke .perks {
+  position: relative;
+  z-index: 2;
+}
+
+/* MOBILE VERSION */
+
+@media (max-width: 700px) {
+  .hero-smoke {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 55px 7vw 45px;
+    gap: 25px;
+  }
+
+  .hero-copy-smoke {
+    width: 100%;
+  }
+
+  .hero-smoke h1 {
+    font-size: clamp(53px, 13vw, 76px);
+    letter-spacing: -3px;
+  }
+
+  .hero-crown svg {
+    width: 190px;
+  }
+
+  .hero-crown-caption {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .hero-smoke .perks {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
