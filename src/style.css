@@ -1587,68 +1587,28 @@ footer p, footer small { color: #888; font-size: 11px; }
     animation: none;
   }
 }
-/* STREETPROOF — BRUSH LETTERING */
+/* STREETPROOF — RED BRUSH TYPOGRAPHY */
 
 .hero-smoke h1 span {
   position: relative;
   display: inline-block;
-  isolation: isolate;
-  z-index: 1;
-
-  font-family: Impact, "Arial Black", sans-serif;
-  font-size: 1.08em;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 1.3em;
   font-weight: 900;
   font-style: italic;
-  letter-spacing: -0.065em;
-
+  letter-spacing: -0.055em;
+  line-height: 1;
   color: #ef233c;
-  -webkit-text-stroke: 0.6px #ff5367;
-
-  transform: skewX(-11deg) rotate(-2deg);
-
+  -webkit-text-stroke: 0.5px #ff5367;
   text-shadow:
-    2px 3px 0 #790817,
-    0 0 18px rgba(239, 35, 60, .35);
-}
-
-/* Широкий мазок за надписью */
-.hero-smoke h1 span::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -3%;
-  right: -7%;
-  bottom: 8%;
-  height: 23%;
-
-  background: #ef233c;
-
-  clip-path: polygon(
-    0 45%, 8% 15%, 28% 25%, 46% 0,
-    70% 22%, 100% 5%, 95% 75%,
-    72% 65%, 48% 100%, 22% 72%, 3% 95%
-  );
-
-  transform: rotate(-2deg);
-  opacity: .7;
-}
-
-/* Дополнительный тонкий след кисти */
-.hero-smoke h1 span::after {
-  content: "";
-  position: absolute;
-  right: -12%;
-  top: 12%;
-  width: 35%;
-  height: 5px;
-  background: #ef233c;
-  transform: rotate(-12deg);
-  opacity: .85;
-  border-radius: 50%;
+    0 2px 0 #8c0b1e,
+    0 0 14px rgba(239, 35, 60, .25);
+  transform: rotate(-4deg) skewX(-5deg);
+  transform-origin: left center;
 }
 
 @media (max-width: 700px) {
   .hero-smoke h1 span {
-    font-size: 1.03em;
+    font-size: 1.15em;
   }
 }
