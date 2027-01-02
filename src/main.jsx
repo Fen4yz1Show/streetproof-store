@@ -645,12 +645,12 @@ comment: customer.comment,
 </div>
 
         <button
-          className="product-page-buy"
-          onClick={()=>{
-            add(selectedProduct);
-            setSelectedProduct(null);
-          }}
-        >
+  className="product-page-buy"
+  onClick={()=>{
+    add(selectedProduct, selectedSize);
+    if (selectedSize) setSelectedProduct(null);
+  }}
+>
           ДОБАВИТЬ В КОРЗИНУ
         </button>
 
