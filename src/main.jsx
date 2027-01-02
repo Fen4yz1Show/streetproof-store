@@ -963,7 +963,69 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   <option value="Худи">Худи</option>
   <option value="Аксессуары">Аксессуары</option>
 </select><input type="number" placeholder="Цена, ₽" value={form.price} onChange={e=>setForm({...form,price:e.target.value})} required/><input placeholder="Размеры (например 40–45)" value={form.size} onChange={e=>setForm({...form,size:e.target.value})}/><input placeholder="Ссылка на фото" value={form.image_url} onChange={e=>setForm({...form,image_url:e.target.value})}/><textarea placeholder="Описание" value={form.description} onChange={e=>setForm({...form,description:e.target.value})}/><button className="primary">Сохранить товар</button></form></div>}
- {checkout&&<div className="overlay" onClick={()=>setCheckout(false)}><form className="modal" onSubmit={sendOrder} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setCheckout(false)}><X/></button><h2>ОФОРМЛЕНИЕ ЗАКАЗА</h2><p>Оставь контакты — мы свяжемся для подтверждения.</p><input placeholder="Твоё имя" value={customer.name} onChange={e=>setCustomer({...customer,name:e.target.value})} required/><input placeholder="Телефон" value={customer.phone} onChange={e=>setCustomer({...customer,phone:e.target.value})} required/><input placeholder="Город" value={customer.city} onChange={e=>setCustomer({...customer,city:e.target.value})} required/><textarea placeholder="Комментарий к заказу" value={customer.comment} onChange={e=>setCustomer({...customer,comment:e.target.value})}/><button className="primary">Отправить заказ · {total.toLocaleString('ru-RU')} ₽</button></form></div>}
- </>}
+{checkout&&
+  <div className="overlay" onClick={()=>setCheckout(false)}>
+    <form
+      className="modal"
+      onSubmit={sendOrder}
+      onClick={e=>e.stopPropagation()}
+    >
+      <button
+        type="button"
+        className="close"
+        onClick={()=>setCheckout(false)}
+      >
+        <X/>
+      </button>
+
+      <h2>ОФОРМЛЕНИЕ ЗАКАЗА</h2>
+
+      <p>Оставь контакты — мы свяжемся для подтверждения.</p>
+
+      <input
+        placeholder="Твоё имя"
+        value={customer.name}
+        onChange={e=>setCustomer({...customer,name:e.target.value})}
+        required
+      />
+
+      <input
+        placeholder="Телефон"
+        value={customer.phone}
+        onChange={e=>setCustomer({...customer,phone:e.target.value})}
+        required
+      />
+
+      <input
+        placeholder="Город"
+        value={customer.city}
+        onChange={e=>setCustomer({...customer,city:e.target.value})}
+        required
+      />
+
+      <textarea
+        placeholder="Комментарий к заказу"
+        value={customer.comment}
+        onChange={e=>setCustomer({...customer,comment:e.target.value})}
+      />
+
+      <div className="order-channel">
+        <p>Куда отправить заказ?</p>
+
+        <select
+          value={orderChannel}
+          onChange={e=>setOrderChannel(e.target.value)}
+        >
+          <option value="telegram">Telegram</option>
+          <option value="vk">ВКонтакте</option>
+        </select>
+      </div>
+
+      <button className="primary" type="submit">
+        Отправить заказ · {total.toLocaleString('ru-RU')} ₽
+      </button>
+    </form>
+  </div>
+}
 
 createRoot(document.getElementById('root')).render(<App/>);
