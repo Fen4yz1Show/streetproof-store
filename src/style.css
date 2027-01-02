@@ -1323,16 +1323,22 @@ footer p, footer small { color: #888; font-size: 11px; }
 
 .hero-smoke-layer {
   position: absolute;
-  inset: -20%;
-  z-index: 0;
+  inset: -12%;
+  z-index: 1;
   pointer-events: none;
+  opacity: 1;
+  mix-blend-mode: screen;
+
   background:
-    radial-gradient(ellipse at 65% 35%, rgba(220,220,220,.25), transparent 17%),
-    radial-gradient(ellipse at 78% 55%, rgba(180,180,180,.2), transparent 22%),
-    radial-gradient(ellipse at 45% 70%, rgba(150,150,150,.16), transparent 20%),
-    radial-gradient(ellipse at 90% 25%, rgba(200,200,200,.14), transparent 18%);
-  filter: blur(32px);
-  animation: smokeMove 12s ease-in-out infinite alternate;
+    radial-gradient(ellipse 22% 14% at 65% 38%, rgba(255,255,255,.55), transparent 75%),
+    radial-gradient(ellipse 25% 16% at 78% 53%, rgba(220,220,220,.48), transparent 75%),
+    radial-gradient(ellipse 20% 13% at 52% 62%, rgba(230,230,230,.38), transparent 75%),
+    radial-gradient(ellipse 30% 18% at 85% 30%, rgba(200,200,200,.42), transparent 75%),
+    radial-gradient(ellipse 28% 16% at 35% 45%, rgba(180,180,180,.22), transparent 75%),
+    radial-gradient(ellipse 35% 20% at 70% 75%, rgba(190,190,190,.25), transparent 80%);
+
+  filter: blur(22px);
+  animation: smokeMove 10s ease-in-out infinite alternate;
 }
 
 @keyframes smokeMove {
