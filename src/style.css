@@ -1611,3 +1611,189 @@ footer p, footer small { color: #888; font-size: 11px; }
   color: #ef233c !important;
   text-shadow: 0 0 15px rgba(239, 35, 60, .2);
 }
+/* STREETPROOF — PREMIUM CONTACT FOOTER */
+
+.site-footer {
+  position: relative;
+  padding: 85px 7vw 25px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(239,35,60,.11), transparent 55%),
+    #050505;
+  border-top: 1px solid rgba(255,255,255,.08);
+  overflow: hidden;
+}
+
+.footer-inner {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  margin-bottom: 65px;
+}
+
+.footer-brand .logo {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.footer-brand p {
+  color: #888;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.footer-contact-heading {
+  margin-bottom: 30px;
+}
+
+.footer-contact-heading h2 {
+  margin: 12px 0;
+  color: #fff;
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.footer-contact-heading h2 span {
+  color: #ef233c;
+}
+
+.footer-contact-heading > p {
+  color: #999;
+  font-size: 14px;
+}
+
+.footer-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.footer-contact-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 135px;
+  padding: 25px;
+  background: linear-gradient(135deg, #171717, #0b0b0b);
+  border: 1px solid #292929;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.footer-contact-card:hover {
+  border-color: #ef233c;
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(239,35,60,.12);
+}
+
+.footer-contact-symbol {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #229ED9;
+  border-radius: 15px;
+}
+
+.footer-vk-symbol {
+  background: #0077ff;
+  font-size: 23px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.footer-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.footer-contact-info > span {
+  color: #ef233c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.footer-contact-info strong {
+  color: #fff;
+  font-size: 17px;
+}
+
+.footer-contact-info small {
+  color: #888;
+  font-size: 12px;
+}
+
+.footer-contact-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #ef233c;
+  transition: transform .3s ease;
+}
+
+.footer-contact-card:hover .footer-contact-arrow {
+  transform: translateX(6px);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 65px;
+  padding-top: 22px;
+  border-top: 1px solid #242424;
+}
+
+.footer-bottom small,
+.footer-bottom span {
+  color: #666;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+  .site-footer {
+    padding: 55px 6vw 22px;
+  }
+
+  .footer-brand {
+    margin-bottom: 45px;
+  }
+
+  .footer-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .footer-contact-card {
+    min-height: 105px;
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .footer-contact-symbol {
+    width: 48px;
+    height: 48px;
+  }
+
+  .footer-contact-info strong {
+    font-size: 14px;
+  }
+
+  .footer-bottom {
+    margin-top: 40px;
+  }
+
+  .footer-bottom span {
+    font-size: 8px;
+  }
+}
