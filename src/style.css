@@ -1227,5 +1227,46 @@ footer p, footer small { color: #888; font-size: 11px; }
     font-size: 32px;
   }
 }
+.product-page-size-select {
+  margin-top: 20px;
+}
+
+.product-page-size-select > span {
+  display: block;
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+}
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.size-option {
+  min-width: 46px;
+  height: 44px;
+  padding: 0 12px;
+  background: #191919;
+  border: 1px solid #444;
+  border-radius: 6px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.size-option:hover {
+  border-color: var(--red);
+}
+
+.size-option.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
 
 
