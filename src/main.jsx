@@ -489,7 +489,7 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
                 <p><b>Комментарий:</b> {order.comment||'Нет'}</p>
                 <p><b>Состав заказа:</b></p>
                 {(order.items||[]).map((item,i)=>
-                  <p key={i}>{item.name} — {item.qty} шт. × {item.price} ₽</p>
+                  <p key={i}>{item.name} — размер {item.size || 'не указан'} — {item.qty} шт. × {item.price} ₽</p>
                 )}
                 <p><b>Дата:</b> {new Date(order.created_at).toLocaleString('ru-RU')}</p>
               </div>
