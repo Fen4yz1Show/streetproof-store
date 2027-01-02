@@ -819,7 +819,7 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   value={form.category||'Кроссовки'}
   onChange={e=>setForm({...form,category:e.target.value})}
 >
->
+
   <option value="Кроссовки">Кроссовки</option>
   <option value="Футболки">Футболки</option>
   <option value="Худи">Худи</option>
