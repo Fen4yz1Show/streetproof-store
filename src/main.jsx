@@ -1145,16 +1145,88 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
     <div className="product-page-grid">
 
       <div className="product-gallery">
-        <div className="product-main-image">
-          <img
-            src={selectedProduct.image_url}
-            alt={selectedProduct.name}
-          />
-        </div>
-        <div className="gallery-caption">
-          STREETPROOF / КОЛЛЕКЦИЯ КРОССОВОК
-        </div>
+
+  <div className="product-main-image">
+
+    {selectedProductImages.length > 0 ? (
+      <img
+        src={selectedProductImages[selectedImageIndex] || selectedProductImages[0]}
+        alt={selectedProduct.name}
+      />
+    ) : (
+      <div className="product-image-empty">
+        ФОТОГРАФИЯ НЕ ДОСТУПНА
       </div>
+    )}
+
+    {selectedProductImages.length > 1 && (
+      <>
+        <button
+          type="button"
+          className="product-gallery-arrow product-gallery-prev"
+          aria-label="Предыдущее фото"
+          onClick={()=>{
+            setSelectedImageIndex(current =>
+              (current - 1 + selectedProductImages.length) %
+              selectedProductImages.length
+            );
+          }}
+        >
+          ‹
+        </button>
+
+        <button
+          type="button"
+          className="product-gallery-arrow product-gallery-next"
+          aria-label="Следующее фото"
+          onClick={()=>{
+            setSelectedImageIndex(current =>
+              (current + 1) % selectedProductImages.length
+            );
+          }}
+        >
+          ›
+        </button>
+      </>
+    )}
+
+    {selectedProductImages.length > 1 && (
+      <span className="product-gallery-counter">
+        {selectedImageIndex + 1} / {selectedProductImages.length}
+      </span>
+    )}
+
+  </div>
+
+  {selectedProductImages.length > 1 && (
+    <div className="product-thumbnails">
+
+      {selectedProductImages.map((image,index)=>(
+        <button
+          type="button"
+          key={image + index}
+          className={
+            selectedImageIndex === index
+              ? 'product-thumbnail active'
+              : 'product-thumbnail'
+          }
+          onClick={()=>setSelectedImageIndex(index)}
+        >
+          <img
+            src={image}
+            alt={`Фото ${index + 1}`}
+          />
+        </button>
+      ))}
+
+    </div>
+  )}
+
+  <div className="gallery-caption">
+    STREETPROOF / КОЛЛЕКЦИЯ КРОССОВОК
+  </div>
+
+</div>
 
       <div className="product-page-info">
 
