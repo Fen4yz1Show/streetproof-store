@@ -899,8 +899,35 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   </div>
 </section>
 </main>
- <footer id="contacts"><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><p>Твой стиль. Твои правила.</p><div className="social"><a href="#contacts"><Instagram/> Instagram</a><a href="#contacts"><Send/> Telegram</a></div><small>© 2026 STREETPROOF</small></footer>
- {notice&&<div className="toast">{notice}</div>}
+ <footer id="contacts">
+  <a className="logo" href="#home">
+    STREET<span>PROOF</span><i>®</i>
+  </a>
+
+  <p>Твой стиль. Твои правила.</p>
+
+  <div className="social">
+    <a
+      href="https://t.me/narcissistic666"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <Send/> Telegram
+    </a>
+
+    <a
+      href="https://vk.ru/bs_seller1"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      ВКонтакте
+    </a>
+  </div>
+
+  <small>© 2027 STREETPROOF</small>
+</footer>
+
+{notice&&<div className="toast">{notice}</div>}
 {selectedProduct&&<div className="overlay" onClick={()=>setSelectedProduct(null)}>
   <div className="modal product-page" onClick={e=>e.stopPropagation()}>
 
