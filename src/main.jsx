@@ -1059,7 +1059,7 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
 
 {accountOpen&&
   <div className="overlay" onClick={()=>setAccountOpen(false)}>
-    <div className="modal" onClick={e=>e.stopPropagation()}>
+    <div className="modal account-modal" onClick={e=>e.stopPropagation()}>
 
       <button
         type="button"
@@ -1069,56 +1069,120 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
         <X/>
       </button>
 
-      <h2>МОЙ АККАУНТ</h2>
+      <div className="account-heading">
+        <div className="eyebrow">STREETPROOF ACCOUNT</div>
+        <h2>ЛИЧНЫЙ КАБИНЕТ</h2>
+        <p>{user?.email}</p>
+      </div>
 
-      <p>{user?.email}</p>
+      <div className="account-tabs">
+        <button
+          type="button"
+          className={accountTab==='orders'?'account-tab active':'account-tab'}
+          onClick={()=>setAccountTab('orders')}
+        >
+          <Package size={17}/> Мои заказы
+        </button>
 
-      <h3>МОИ ЗАКАЗЫ</h3>
+        <button
+          type="button"
+          className={accountTab==='profile'?'account-tab active':'account-tab'}
+          onClick={()=>setAccountTab('profile')}
+        >
+          <LogIn size={17}/> Профиль
+        </button>
+      </div>
 
-      {ordersLoading ?
-        <p>Загружаем заказы...</p>
-      :
-        customerOrders.length===0 ?
-          <p className="empty">У тебя пока нет заказов.</p>
-        :
-          customerOrders.map(order=>
-            <div className="order-card" key={order.id}>
+      {accountTab==='orders'&&
+        <div className="account-tab-content">
 
-              <b>Заказ №{order.id?.slice(0,8)}</b>
+          <h3>МОИ ЗАКАЗЫ</h3>
 
-              <p>
-                Дата: {order.created_at
-                  ? new Date(order.created_at).toLocaleDateString('ru-RU')
-                  : '—'}
-              </p>
+          {ordersLoading ?
+            <p className="empty">Загружаем заказы...</p>
+          :
+            customerOrders.length===0 ?
+              <p className="empty">У тебя пока нет заказов.</p>
+            :
+              customerOrders.map(order=>
+                <div className="order-card" key={order.id}>
 
-              <p>
-                Статус: {({
-                  new:'Новый',
-                  confirmed:'Подтверждён',
-                  awaiting_payment:'Ожидает оплаты',
-                  paid:'Оплачен',
-                  shipped:'Отправлен',
-                  delivered:'Доставлен',
-                  cancelled:'Отменён'
-                }[order.status]||order.status||'Новый')}
-              </p>
+                  <b>Заказ №{order.id?.slice(0,8).toUpperCase()}</b>
 
-              <p>
-                Способ доставки: {({
-                  cdek:'СДЭК',
-                  russian_post:'Почта России',
-                  yandex:'Яндекс Доставка'
-                }[order.delivery_method]||'Не указан')}
-              </p>
-
-              {Array.isArray(order.items)&&
-                order.items.map((item,i)=>
-                  <p key={i}>
-                    {item.name} — размер {item.size||'не указан'} — {item.qty} шт. × {item.price} ₽
+                  <p>
+                    Дата: {order.created_at
+                      ? new Date(order.created_at).toLocaleDateString('ru-RU')
+                      : '—'}
                   </p>
-                )
-              }
+
+                  <p>
+                    Статус: {({
+                      new:'Новый',
+                      confirmed:'Подтверждён',
+                      awaiting_payment:'Ожидает оплаты',
+                      paid:'Оплачен',
+                      shipped:'Отправлен',
+                      delivered:'Доставлен',
+                      cancelled:'Отменён'
+                    }[order.status]||order.status||'Новый')}
+                  </p>
+
+                  <p>
+                    Доставка: {({
+                      cdek:'СДЭК',
+                      russian_post:'Почта России',
+                      yandex:'Яндекс Доставка'
+                    }[order.delivery_method]||'Не указана')}
+                  </p>
+
+                  <div className="account-order-items">
+                    {(order.items||[]).map((item,i)=>
+                      <p key={i}>
+                        {item.name} · {item.size || 'Размер не указан'} · {item.qty} шт.
+                      </p>
+                    )}
+                  </div>
+
+                  <b className="account-order-total">
+                    {Number(order.total||0).toLocaleString('ru-RU')} ₽
+                  </b>
+
+                </div>
+              )
+          }
+
+        </div>
+      }
+
+      {accountTab==='profile'&&
+        <div className="account-tab-content">
+
+          <h3>МОЙ ПРОФИЛЬ</h3>
+
+          <div className="account-profile-info">
+            <span>ЭЛЕКТРОННАЯ ПОЧТА</span>
+            <b>{user?.email}</b>
+          </div>
+
+          <div className="account-profile-info">
+            <span>АККАУНТ</span>
+            <b>Покупатель StreetProof</b>
+          </div>
+
+          <button
+            className="primary account-logout"
+            type="button"
+            onClick={customerSignOut}
+          >
+            <LogOut size={17}/> Выйти из аккаунта
+          </button>
+
+        </div>
+      }
+
+    </div>
+  </div>
+}
 
               <b>
                 Сумма: {Number(order.total||0).toLocaleString('ru-RU')} ₽
