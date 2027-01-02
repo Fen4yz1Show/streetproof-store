@@ -431,7 +431,7 @@ comment: customer.comment,
 return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><nav><a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><div className="head-actions">{admin?<button className="iconbtn" onClick={signOut} title="Выйти из админки"><LogOut/></button>:user?<button className="iconbtn" onClick={()=>setAccountOpen(true)}>Мой аккаунт</button>:<><button className="iconbtn" onClick={()=>setCustomerLoginOpen(true)}>Войти</button><button className="iconbtn" onClick={()=>setRegisterOpen(true)}>Регистрация</button><button className="iconbtn" onClick={()=>setLoginOpen(true)} title="Вход администратора"><LogIn/></button></>}<button className="cartbtn" onClick={()=>document.getElementById('cart').scrollIntoView({behavior:'smooth'})}><ShoppingBag/> Корзина <b>{count}</b></button><button className="iconbtn mobile" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
 
 {mobileMenu&&<div className="mobilelinks"><a href="#catalog" onClick={()=>setMobileMenu(false)}>Каталог</a><a href="#about" onClick={()=>setMobileMenu(false)}>О магазине</a><a href="#reviews" onClick={()=>setMobileMenu(false)}>Отзывы</a><a href="#contacts" onClick={()=>setMobileMenu(false)}>Контакты</a></div>}
- <main id="home"><section className="hero"><section className="hero hero-reference">
+ <main id="home"><section className="hero hero-reference">
   <a
     className="hero-reference-cta"
     href="#catalog"
