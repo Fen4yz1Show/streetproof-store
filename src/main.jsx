@@ -459,121 +459,73 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
   </div>
 
   <div className="hero-crown">
-    <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="spCrownWhite" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stopColor="#ffffff"/>
-      <stop offset="55%" stopColor="#eeeeee"/>
-      <stop offset="100%" stopColor="#a8a8a8"/>
-    </linearGradient>
+    <svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
 
-    <linearGradient id="spCrownRed" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stopColor="#ff5367"/>
-      <stop offset="55%" stopColor="#ef233c"/>
-      <stop offset="100%" stopColor="#930018"/>
-    </linearGradient>
+  {/* Красная основа и контур */}
+  <path
+    d="M32 68 L105 119 L135 22 L180 105
+       L225 22 L255 119 L328 68
+       L288 207 L72 207 Z"
+    fill="#ef233c"
+    stroke="#ef233c"
+    strokeWidth="5"
+    strokeLinejoin="miter"
+  />
 
-    <filter id="spCrownBrush">
-      <feTurbulence
-        type="fractalNoise"
-        baseFrequency="0.045"
-        numOctaves="2"
-        seed="12"
-        result="noise"
-      />
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="noise"
-        scale="2.5"
-      />
-    </filter>
-  </defs>
+  {/* Белая внутренняя часть */}
+  <path
+    d="M54 88 L112 128 L136 48 L180 125
+       L224 48 L248 128 L306 88
+       L274 185 L86 185 Z"
+    fill="#f5f5f5"
+    stroke="#ffffff"
+    strokeWidth="3"
+    strokeLinejoin="miter"
+  />
 
-  <g filter="url(#spCrownBrush)">
+  {/* Красные широкие кистевые элементы */}
+  <path
+    d="M112 130 L136 48 L158 132 L137 151 Z"
+    fill="#ef233c"
+  />
 
-    {/* Основной острый силуэт */}
-    <path
-      d="M35 55
-         L91 101
-         L118 17
-         L160 91
-         L202 17
-         L229 101
-         L285 55
-         L250 181
-         L70 181 Z"
-      fill="url(#spCrownWhite)"
-      stroke="#ef233c"
-      strokeWidth="7"
-      strokeLinejoin="miter"
-    />
+  <path
+    d="M202 132 L224 48 L248 130 L223 151 Z"
+    fill="#ef233c"
+  />
 
-    {/* Внутренние острые вырезы */}
-    <path
-      d="M93 108 L118 39 L145 111 Z"
-      fill="#080808"
-    />
+  {/* Широкая красная основа */}
+  <path
+    d="M75 163 L285 163 L272 207 L88 207 Z"
+    fill="#ef233c"
+  />
 
-    <path
-      d="M175 111 L202 39 L227 108 Z"
-      fill="#080808"
-    />
+  {/* Белый кистевой штрих */}
+  <path
+    d="M99 175 L261 175"
+    stroke="#ffffff"
+    strokeWidth="7"
+    strokeLinecap="square"
+    fill="none"
+  />
 
-    {/* Красная нижняя часть */}
-    <path
-      d="M70 154
-         Q160 171 250 154
-         L241 187
-         Q160 211 79 187 Z"
-      fill="url(#spCrownRed)"
-      stroke="#ffffff"
-      strokeWidth="3"
-    />
+  {/* Красные мазки по краям */}
+  <path
+    d="M18 94 L43 109 L55 105 L34 88 Z"
+    fill="#ef233c"
+  />
 
-    {/* Центральный рубин */}
-    <path
-      d="M160 112 L180 134 L160 157 L140 134 Z"
-      fill="url(#spCrownRed)"
-      stroke="#ffffff"
-      strokeWidth="3"
-    />
+  <path
+    d="M315 111 L340 94 L347 102 L325 120 Z"
+    fill="#ef233c"
+  />
 
-    <path
-      d="M160 116 L160 153 L180 134 Z"
-      fill="#ff8190"
-      opacity=".65"
-    />
+  {/* Лёгкие брызги краски */}
+  <path d="M52 47 L61 39 L65 52 L56 57 Z" fill="#ef233c"/>
+  <path d="M291 43 L304 38 L299 51 L290 54 Z" fill="#ef233c"/>
+  <path d="M35 145 L44 138 L48 148 L39 154 Z" fill="#ef233c"/>
+  <path d="M319 151 L330 145 L327 157 L316 160 Z" fill="#ef233c"/>
 
-    {/* Белые блики */}
-    <path
-      d="M48 62 L89 96
-         M119 29 L151 88
-         M201 29 L169 88
-         M272 62 L231 96"
-      fill="none"
-      stroke="#ffffff"
-      strokeWidth="4"
-      strokeLinecap="round"
-    />
-
-    {/* Кистевые акценты */}
-    <path
-      d="M48 195 Q105 216 160 207"
-      fill="none"
-      stroke="#ef233c"
-      strokeWidth="5"
-      strokeLinecap="round"
-    />
-
-    <path
-      d="M174 207 Q220 207 268 190"
-      fill="none"
-      stroke="#ffffff"
-      strokeWidth="4"
-      strokeLinecap="round"
-    />
-
-  </g>
 </svg>
 
     <div className="hero-crown-caption">
