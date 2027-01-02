@@ -412,19 +412,26 @@ status: 'new'
     return;
   }
 
-  const orderNumber = orderId.slice(0, 8).toUpperCase();
+ const orderNumber = orderId.slice(0, 8).toUpperCase();
 
-  const message =
-    `Здравствуйте! Хочу подтвердить заказ StreetProof №${orderNumber}.\n\n` +
-    `Имя: ${customer.name}\n` +
-    `Телефон: ${customer.phone}\n` +
-    `Город: ${customer.city}\n` +
-    `Комментарий: ${customer.comment || 'Нет'}\n\n` +
-    `Состав заказа:\n` +
-    items.map(p =>
-      `${p.name} — размер ${p.size || 'не указан'}, ${p.qty} шт. × ${p.price} ₽`
-    ).join('\n') +
-    `\n\nИтого: ${total.toLocaleString('ru-RU')} ₽`;
+const deliveryLabel = ({
+  cdek: 'СДЭК',
+  russian_post: 'Почта России',
+  yandex: 'Яндекс Доставка'
+})[deliveryMethod] || 'Не выбран';
+
+const message =
+  `Здравствуйте! Хочу подтвердить заказ StreetProof №${orderNumber}.\n\n` +
+  `Имя: ${customer.name}\n` +
+  `Телефон: ${customer.phone}\n` +
+  `Город: ${customer.city}\n` +
+  `Доставка: ${deliveryLabel}\n` +
+  `Комментарий: ${customer.comment || 'Нет'}\n\n` +
+  `Состав заказа:\n` +
+  items.map(p =>
+    `${p.name} — размер ${p.size || 'не указан'}, ${p.qty} шт. × ${p.price} ₽`
+  ).join('\n') +
+  `\n\nИтого: ${total.toLocaleString('ru-RU')} ₽`;
 
   setCheckout(false);
 
