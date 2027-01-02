@@ -400,13 +400,33 @@ async function updateOrderStatus(id, status) {
 
   if (error) {
     say('Не удалось изменить статус: ' + error.message);
-  } else {
-    setOrders(old =>
-      old.map(order =>
-        order.id === id ? { ...order, status } : order
-      )
+    return;
+  }
+
+  setOrders(old =>
+    old.map(order =>
+      order.id === id ? { ...order, status } : order
+    )
+  );
+
+  const { data, error: notificationError } =
+    await supabase.functions.invoke(
+      'notify-order-status',
+      {
+        body: { order_id: id }
+      }
     );
-    say('Статус заказа обновлён');
+
+  if (notificationError) {
+    console.error('Notification error:', notificationError);
+    say('Статус обновлён, но уведомление не отправлено');
+    return;
+  }
+
+  if (data?.sent) {
+    say('Статус обновлён! Уведомление отправлено в Telegram.');
+  } else {
+    say('Статус обновлён. Telegram уведомление не отправлено: ' + (data?.reason || 'Неизвестная причина'));
   }
 }
  
