@@ -283,7 +283,45 @@ function add(p, size){
   }
 }
 
-async function customerSignOut(){
+async function createTelegramLink() {
+  if (!supabase || !user) {
+    return say('Сначала войди в аккаунт покупателя');
+  }
+
+  setTelegramLinkLoading(true);
+
+  try {
+    const token = crypto.randomUUID();
+
+    const expiresAt = new Date(
+      Date.now() + 15 * 60 * 1000
+    ).toISOString();
+
+    const { error } = await supabase
+      .from('telegram_link_codes')
+      .insert({
+        user_id: user.id,
+        token,
+        expires_at: expiresAt
+      });
+
+    if (error) {
+      say('Не удалось создать ссылку: ' + error.message);
+      return;
+    }
+
+    setTelegramLinkUrl(
+      `https://t.me/StreetProofNotifyBot?start=${token}`
+    );
+
+    say('Ссылка создана! Открой её в Telegram.');
+  } catch (error) {
+    say('Ошибка создания ссылки: ' + error.message);
+  } finally {
+    setTelegramLinkLoading(false);
+  }
+}
+ async function customerSignOut(){
   const {error}=await supabase.auth.signOut();
 
   if(error){
