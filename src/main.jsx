@@ -606,10 +606,26 @@ comment: customer.comment,
 
         <div className="product-page-divider"></div>
 
-        <div className="product-page-size">
-          <span>РАЗМЕРЫ</span>
-          <b>{selectedProduct.size||'Уточняйте наличие'}</b>
-        </div>
+        <div className="product-page-size-select">
+  <span>ВЫБЕРИ РАЗМЕР (EU)</span>
+
+  <div className="size-options">
+    {getProductSizes(selectedProduct.size).map(size=>(
+      <button
+        type="button"
+        key={size}
+        className={selectedSize===size?'size-option active':'size-option'}
+        onClick={()=>setSelectedSize(size)}
+      >
+        {size}
+      </button>
+    ))}
+  </div>
+
+  {getProductSizes(selectedProduct.size).length===0&&(
+    <p>Размеры уточняйте у менеджера</p>
+  )}
+</div>
 
         <button
           className="product-page-buy"
