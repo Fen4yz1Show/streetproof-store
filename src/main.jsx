@@ -334,13 +334,14 @@ comment: customer.comment,
     </button>
 
     <button
-      onClick={e=>{
-        e.stopPropagation();
-        add(p);
-      }}
-    >
-      В корзину <Plus size={16}/>
-    </button>
+  onClick={e=>{
+    e.stopPropagation();
+    setSelectedProduct(p);
+    setSelectedSize('');
+  }}
+>
+  В корзину <Plus size={16}/>
+</button>
 
     {admin&&<div className="admin-tools">
       <button onClick={e=>{
