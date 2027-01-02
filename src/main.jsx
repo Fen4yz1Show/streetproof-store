@@ -451,34 +451,7 @@ async function sendOrder(e) {
   }
 }
 
-  const orderId = crypto.randomUUID();
-
-  const items = cart.map(p => ({
-    product_id: p.id,
-    name: p.name,
-    price: Number(p.price),
-   size: p.size,
-    qty: p.qty
-  }));
-
-  const { error } = await supabase
-    .from('orders')
-    .insert({
-      id: orderId,
-     user_id: user?.id || null,
-      customer_name: customer.name,
-contact: customer.phone,
-delivery_address: customer.city,
-phone: customer.phone,
-city: customer.city,
-comment: customer.comment,
-      items,
-      total,
-      status: 'new'
-    });
-
-  
-
+ 
 return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><nav><a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><div className="head-actions">{admin?<button className="iconbtn" onClick={signOut} title="Выйти из админки"><LogOut/></button>:user?<button className="iconbtn" onClick={()=>setAccountOpen(true)}>Мой аккаунт</button>:<><button className="iconbtn" onClick={()=>setCustomerLoginOpen(true)}>Войти</button><button className="iconbtn" onClick={()=>setRegisterOpen(true)}>Регистрация</button><button className="iconbtn" onClick={()=>setLoginOpen(true)} title="Вход администратора"><LogIn/></button></>}<button className="cartbtn" onClick={()=>document.getElementById('cart').scrollIntoView({behavior:'smooth'})}><ShoppingBag/> Корзина <b>{count}</b></button><button className="iconbtn mobile" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
 
 {mobileMenu&&<div className="mobilelinks"><a href="#catalog" onClick={()=>setMobileMenu(false)}>Каталог</a><a href="#about" onClick={()=>setMobileMenu(false)}>О магазине</a><a href="#reviews" onClick={()=>setMobileMenu(false)}>Отзывы</a><a href="#contacts" onClick={()=>setMobileMenu(false)}>Контакты</a></div>}
