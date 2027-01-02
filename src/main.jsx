@@ -48,6 +48,25 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
 
   setOrdersLoading(false);
 }
+ async function loadCustomerOrders(){
+  if(!supabase || !user || admin) return;
+
+  setOrdersLoading(true);
+
+  const {data,error}=await supabase
+    .from('orders')
+    .select('*')
+    .eq('user_id',user.id)
+    .order('created_at',{ascending:false});
+
+  if(error){
+    say('Не удалось загрузить твои заказы: '+error.message);
+  } else {
+    setCustomerOrders(data||[]);
+  }
+
+  setOrdersLoading(false);
+}
  async function loadReviews() {
   if (!supabase) return;
 
