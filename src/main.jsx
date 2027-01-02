@@ -396,15 +396,16 @@ async function sendOrder(e) {
       id: orderId,
       user_id: user?.id || null,
       customer_name: customer.name,
-      contact: customer.phone,
-      delivery_address: customer.city,
-      phone: customer.phone,
-      city: customer.city,
-      comment: customer.comment,
-      items,
-      total,
-      status: 'new'
-    });
+contact: customer.phone,
+delivery_address: customer.city,
+phone: customer.phone,
+city: customer.city,
+comment: customer.comment,
+delivery_method: deliveryMethod,
+items,
+total,
+status: 'new'
+});
 
   if (error) {
     say('Не удалось отправить заказ: ' + error.message);
