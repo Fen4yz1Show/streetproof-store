@@ -811,9 +811,13 @@ return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®<
 </div>}
 
  {loginOpen&&<div className="overlay" onClick={()=>setLoginOpen(false)}><form className="modal" onSubmit={signIn} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setLoginOpen(false)}><X/></button><h2>ВХОД В АДМИНКУ</h2><p>Войди с учётной записью администратора Supabase.</p><input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Пароль" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary">Войти</button></form></div>}
- {form&&<div className="overlay" onClick={()=>setForm(null)}><form className="modal" onSubmit={saveProduct} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setForm(null)}><X/></button><h2>{form.id?'ИЗМЕНИТЬ ТОВАР':'НОВЫЙ ТОВАР'}</h2><input placeholder="Название модели" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/><select value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}><option>Nike</option><option>adidas</option><option>Другие</option></select><select
+
+{customerLoginOpen&&<div className="overlay" onClick={()=>setCustomerLoginOpen(false)}><form className="modal" onSubmit={customerSignIn} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setCustomerLoginOpen(false)}><X/></button><h2>ВХОД В АККАУНТ</h2><p>Войди, чтобы следить за своими заказами.</p><input type="email" placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)} required/><input type="password" placeholder="Пароль" value={password} onChange={e=>setPassword(e.target.value)} required/><button className="primary">Войти</button><p>Ещё нет аккаунта? <button type="button" onClick={()=>{setCustomerLoginOpen(false);setRegisterOpen(true)}}>Зарегистрироваться</button></p></form></div>}
+
+{form&&<div className="overlay" onClick={()=>setForm(null)}><form className="modal" onSubmit={saveProduct} onClick={e=>e.stopPropagation()}><button type="button" className="close" onClick={()=>setForm(null)}><X/></button><h2>{form.id?'ИЗМЕНИТЬ ТОВАР':'НОВЫЙ ТОВАР'}</h2><input placeholder="Название модели" value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/><select value={form.brand} onChange={e=>setForm({...form,brand:e.target.value})}><option>Nike</option><option>adidas</option><option>Другие</option></select><select
   value={form.category||'Кроссовки'}
   onChange={e=>setForm({...form,category:e.target.value})}
+>
 >
   <option value="Кроссовки">Кроссовки</option>
   <option value="Футболки">Футболки</option>
