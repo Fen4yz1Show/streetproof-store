@@ -16,6 +16,7 @@ function App(){
  const [products,setProducts]=useState([]),[cart,setCart]=useState([]),[search,setSearch]=useState(''),[brand,setBrand]=useState('Все'),[loading,setLoading]=useState(true),[notice,setNotice]=useState('');
 const [admin,setAdmin]=useState(false),[user,setUser]=useState(null),[loginOpen,setLoginOpen]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState(''),[registerOpen,setRegisterOpen]=useState(false),[accountOpen,setAccountOpen]=useState(false),[customerLoginOpen,setCustomerLoginOpen]=useState(false);
 const [ordersLoading,setOrdersLoading]=useState(false);
+ const [customerOrders,setCustomerOrders]=useState([]);
  const [reviews,setReviews]=useState([]);
 const [reviewsLoading,setReviewsLoading]=useState(false);
  const [reviewForm,setReviewForm]=useState({
