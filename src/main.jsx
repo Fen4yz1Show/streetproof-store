@@ -38,6 +38,13 @@ const [reviewsLoading,setReviewsLoading]=useState(false);
  const [selectedProduct,setSelectedProduct]=useState(null);
  const [selectedSize,setSelectedSize]=useState('');
  const say=t=>{setNotice(t);setTimeout(()=>setNotice(''),3500)};
+ function getProductImages(product) {
+  if (Array.isArray(product?.image_urls)) {
+    return product.image_urls.filter(Boolean);
+  }
+
+  return product?.image_url ? [product.image_url] : [];
+}
  async function load(){if(!supabase){setProducts(demo);setLoading(false);return}const {data,error}=await supabase.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});if(error){say('Не удалось загрузить каталог: '+error.message);setProducts(demo)}else setProducts(data||[]);setLoading(false)}async function loadOrders() {
   if (!supabase || !admin) return;
 
@@ -350,32 +357,119 @@ async function signOut(){
   say('Ты вышел из админки');
 }
 
-async function saveProduct(e){
+async function saveProduct(e) {
   e.preventDefault();
 
-  if(!supabase) return say('Подключите Supabase');
+  if (!supabase) {
+    return say('Подключите Supabase');
+  }
 
-  const payload={
-    name:form.name,
-    brand:form.brand,
-    category:form.category||'Кроссовки',
-    price:Number(form.price),
-    size:form.size,
-    description:form.description,
-    image_url:form.image_url,
-    is_active:true
+  const currentImages = (
+    Array.isArray(form.image_urls) && form.image_urls.length > 0
+      ? form.image_urls
+      : (form.image_url ? [form.image_url] : [])
+  ).filter(Boolean);
+
+  const newFiles = Array.from(form.newImages || []);
+
+  if (currentImages.length + newFiles.length > 5) {
+    return say('Можно добавить максимум 5 фотографий');
+  }
+
+  const allowedTypes = {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp'
   };
 
-  const result=form.id
-    ? await supabase.from('products').update(payload).eq('id',form.id)
-    : await supabase.from('products').insert(payload);
+  for (const file of newFiles) {
+    if (!allowedTypes[file.type]) {
+      return say('Используй JPG, PNG или WEBP');
+    }
 
-  if(result.error){
-    say(result.error.message);
-  } else {
+    if (file.size > 5 * 1024 * 1024) {
+      return say('Размер одной фотографии не должен превышать 5 МБ');
+    }
+  }
+
+  const payload = {
+    name: form.name,
+    brand: form.brand,
+    category: form.category || 'Кроссовки',
+    price: Number(form.price),
+    size: form.size,
+    description: form.description,
+    is_active: true
+  };
+
+  let productId = form.id;
+
+  try {
+    if (!productId) {
+      const { data, error } = await supabase
+        .from('products')
+        .insert({
+          ...payload,
+          image_url: currentImages[0] || '',
+          image_urls: currentImages
+        })
+        .select('id')
+        .single();
+
+      if (error) throw error;
+
+      productId = data.id;
+    }
+
+    const uploadedImages = [];
+
+    for (const file of newFiles) {
+      const extension = allowedTypes[file.type];
+      const filePath = `${productId}/${crypto.randomUUID()}.${extension}`;
+
+      const { error: uploadError } = await supabase
+        .storage
+        .from('product-images')
+        .upload(filePath, file, {
+          cacheControl: '3600',
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = supabase
+        .storage
+        .from('product-images')
+        .getPublicUrl(filePath);
+
+      uploadedImages.push(data.publicUrl);
+    }
+
+    const finalImages = [
+      ...currentImages,
+      ...uploadedImages
+    ];
+
+    const { error: updateError } = await supabase
+      .from('products')
+      .update({
+        ...payload,
+        image_urls: finalImages,
+        image_url: finalImages[0] || ''
+      })
+      .eq('id', productId);
+
+    if (updateError) throw updateError;
+
     setForm(null);
-    load();
-    say('Товар сохранён');
+    await load();
+
+    say('Товар и фотографии успешно сохранены!');
+
+  } catch (error) {
+    console.error('Product save error:', error);
+    say('Ошибка сохранения: ' + error.message);
   }
 }
 
