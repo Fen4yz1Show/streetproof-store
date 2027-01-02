@@ -431,12 +431,52 @@ comment: customer.comment,
 return <><header><a className="logo" href="#home">STREET<span>PROOF</span><i>®</i></a><nav><a href="#catalog">Каталог</a><a href="#about">О магазине</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav><div className="head-actions">{admin?<button className="iconbtn" onClick={signOut} title="Выйти из админки"><LogOut/></button>:user?<button className="iconbtn" onClick={()=>setAccountOpen(true)}>Мой аккаунт</button>:<><button className="iconbtn" onClick={()=>setCustomerLoginOpen(true)}>Войти</button><button className="iconbtn" onClick={()=>setRegisterOpen(true)}>Регистрация</button><button className="iconbtn" onClick={()=>setLoginOpen(true)} title="Вход администратора"><LogIn/></button></>}<button className="cartbtn" onClick={()=>document.getElementById('cart').scrollIntoView({behavior:'smooth'})}><ShoppingBag/> Корзина <b>{count}</b></button><button className="iconbtn mobile" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
 
 {mobileMenu&&<div className="mobilelinks"><a href="#catalog" onClick={()=>setMobileMenu(false)}>Каталог</a><a href="#about" onClick={()=>setMobileMenu(false)}>О магазине</a><a href="#reviews" onClick={()=>setMobileMenu(false)}>Отзывы</a><a href="#contacts" onClick={()=>setMobileMenu(false)}>Контакты</a></div>}
- <main id="home"><section className="hero hero-reference">
-  <a
-    className="hero-reference-cta"
-    href="#catalog"
-    aria-label="Смотреть каталог"
-  />
+ <main id="home"><section className="hero hero-smoke">
+  <div className="hero-smoke-layer"></div>
+
+  <div className="hero-copy hero-copy-smoke">
+    <div className="eyebrow">YOUR STYLE. YOUR RULES.</div>
+
+    <h1>
+      OWN THE<br/>
+      <span>STREET.</span>
+    </h1>
+
+    <p>
+      Кроссовки, которые подчёркивают твой стиль.
+      Выбирай свою пару и двигайся по-своему.
+    </p>
+
+    <a className="primary" href="#catalog">
+      Смотреть каталог <ArrowRight size={18}/>
+    </a>
+
+    <div className="perks">
+      <span>Доставка по России</span>
+      <span>Поддержка онлайн</span>
+      <span>Удобный заказ</span>
+    </div>
+  </div>
+
+  <div className="hero-crown">
+    <svg viewBox="0 0 240 190" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M25 48 L70 88 L108 20 L147 88 L193 48 L176 142 H42 Z"
+        fill="#d5d5d5"
+        stroke="#ffffff"
+        strokeWidth="4"
+        strokeLinejoin="round"
+      />
+      <path d="M42 142 H176 V163 H42 Z" fill="#999999"/>
+      <circle cx="108" cy="49" r="7" fill="#ef233c"/>
+      <circle cx="70" cy="88" r="6" fill="#ef233c"/>
+      <circle cx="147" cy="88" r="6" fill="#ef233c"/>
+    </svg>
+
+    <div className="hero-crown-caption">
+      STREETPROOF / OWN YOUR STYLE
+    </div>
+  </div>
 </section>
  <section id="catalog" className="catalog"><div className="section-head"><div><div className="eyebrow">FIND YOUR PAIR</div><h2>КАТАЛОГ<span>.</span></h2></div><div className="search"><Search size={18}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск модели..."/></div></div><div className="filters">{['Все','Nike','adidas','Другие'].map(x=><button className={brand===x?'selected':''} onClick={()=>setBrand(x)} key={x}>{x}</button>)}</div><div className="filters category-filters">
   {['Все','Кроссовки','Футболки','Худи','Аксессуары'].map(x=>
