@@ -211,6 +211,39 @@ function add(p, size){
     say('Вход выполнен');
   }
 }
+ async function signUp(e){
+  e.preventDefault();
+
+  if(!supabase) return say('Supabase не подключён');
+
+  const {error}=await supabase.auth.signUp({
+    email,
+    password
+  });
+
+  if(error){
+    say('Ошибка регистрации: '+error.message);
+  } else {
+    setRegisterOpen(false);
+    setPassword('');
+    say('Регистрация успешна! Проверь почту для подтверждения.');
+  }
+}
+
+async function customerSignOut(){
+  const {error}=await supabase.auth.signOut();
+
+  if(error){
+    say('Не удалось выйти: '+error.message);
+    return;
+  }
+
+  setAccountOpen(false);
+  setUser(null);
+  setEmail('');
+  setPassword('');
+  say('Ты вышел из аккаунта');
+}
 
 async function signOut(){
   const {error}=await supabase.auth.signOut();
